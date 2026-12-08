@@ -1,0 +1,25 @@
+# Dependencies (reinstalled with: npm install)
+node_modules
+
+# Nuxt build output (recreated with: npm run build / npm run generate)
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

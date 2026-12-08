@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#f2f4f6"/><stop offset="1" stop-color="#dce5ec"/></radialGradient>
+  <radialGradient id="shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1a1d21" stop-opacity=".28"/><stop offset="1" stop-color="#1a1d21" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glass" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#5d7180" stop-opacity=".55"/><stop offset=".55" stop-color="#1b252c" stop-opacity=".82"/><stop offset="1" stop-color="#0b1014" stop-opacity=".92"/></radialGradient>
+  <radialGradient id="lens" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#6a8aa3"/><stop offset=".35" stop-color="#2a4458"/><stop offset=".8" stop-color="#0d151b"/><stop offset="1" stop-color="#05080a"/></radialGradient>
+  <radialGradient id="ballW" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e4e9ee"/><stop offset="1" stop-color="#b8bdb5"/></radialGradient>
+  <radialGradient id="ballG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#6b757c"/><stop offset=".6" stop-color="#3f474d"/><stop offset="1" stop-color="#22282c"/></radialGradient>
+  <linearGradient id="bodyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9edf1"/><stop offset="1" stop-color="#bfc4bc"/></linearGradient>
+  <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e686f"/><stop offset=".55" stop-color="#40484e"/><stop offset="1" stop-color="#262c30"/></linearGradient>
+  <linearGradient id="solar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d5b86"/><stop offset="1" stop-color="#132c45"/></linearGradient>
+  <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<ellipse cx="400" cy="508" rx="250" ry="34" fill="url(#shadow)"/>
+<path d="M160.0 300 L230.0 234.0 L710.0 234.0 L640.0 300 Z" fill="#3c454b"/><path d="M640.0 300 L710.0 234.0 L710.0 314.0 L640.0 380 Z" fill="#22282c"/><rect x="160.0" y="300" width="480" height="80" rx="4" fill="url(#bodyG)"/><rect x="174.0" y="314" width="154" height="52" rx="3" fill="#2a3035"/><circle cx="400" cy="340.0" r="4.5" fill="#6fbf73"/><circle cx="422" cy="340.0" r="4.5" fill="#6fbf73"/><circle cx="444" cy="340.0" r="4.5" fill="#6fbf73"/><circle cx="466" cy="340.0" r="4.5" fill="#2f363b"/><rect x="570.0" y="333.0" width="26" height="14" rx="2" fill="#11161a"/><text x="520.0" y="345.0" font-family="Arial Narrow, Arial, sans-serif" font-size="14" fill="#9aa4ab">8CH</text>
+</svg>
