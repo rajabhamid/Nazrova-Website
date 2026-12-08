@@ -48,7 +48,7 @@ git commit --amend --reset-author --no-edit
 
 ## Quick start
 
-Requires Node.js 20 or newer.
+Requires Node.js 22 or newer.
 
 ```bash
 npm install
