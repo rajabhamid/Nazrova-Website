@@ -11,16 +11,22 @@ const props = withDefaults(defineProps<{ product: Product; alt?: string; eager?:
   eager: false
 })
 
+// Prefix the site's base path (e.g. /Nazrova-Website/ on GitHub Pages) to local image paths
+const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
+const withBase = (path: string) => (path.startsWith('/') && !path.startsWith('//') ? base + path : path)
+
 const sources = computed(() =>
-  [(localImages as Record<string, string>)[props.product.slug], props.product.imageRemote, props.product.fallback].filter(
-    Boolean
-  ) as string[]
+  (
+    [(localImages as Record<string, string>)[props.product.slug], props.product.imageRemote, props.product.fallback].filter(
+      Boolean
+    ) as string[]
+  ).map(withBase)
 )
 
 const index = ref(0)
 const el = ref<HTMLImageElement | null>(null)
 const src = computed(() => sources.value[Math.min(index.value, sources.value.length - 1)])
-const isFallback = computed(() => src.value === props.product.fallback)
+const isFallback = computed(() => src.value === withBase(props.product.fallback))
 
 function next() {
   if (index.value < sources.value.length - 1) index.value++

@@ -27,11 +27,12 @@ export default defineAppConfig({
     // Paste a Google Maps "Embed a map" src URL here to show a live map on the contact page.
     mapEmbedUrl: '',
 
+    // Paste your page links here. Empty ones are hidden from the footer.
     social: {
-      facebook: 'https://facebook.com/',
-      instagram: 'https://instagram.com/',
-      linkedin: 'https://linkedin.com/',
-      youtube: 'https://youtube.com/'
+      facebook: '',
+      instagram: '',
+      linkedin: '',
+      youtube: ''
     }
   }
 })

@@ -1,4 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+// Base path the site is served from: '/' on your own domain, '/Nazrova-Website/' on GitHub Pages.
+// The GitHub Pages deploy sets NUXT_APP_BASE_URL automatically.
+const base = process.env.NUXT_APP_BASE_URL || '/'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
   devtools: { enabled: false },
@@ -30,8 +35,8 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' }
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+        { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` },
+        { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }
       ]
     },
     pageTransition: { name: 'page', mode: 'out-in' }
