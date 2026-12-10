@@ -133,13 +133,11 @@ const tag = computed(() => props.product.model.split(' ')[0])
 }
 
 @media (hover: hover) {
-  .frame:hover .frame__img,
-  :global(.card:focus-within) .frame .frame__img {
+  .frame:hover .frame__img {
     transform: scale(1.06);
   }
 
-  .frame:hover .frame__corners,
-  :global(.card:focus-within) .frame .frame__corners {
+  .frame:hover .frame__corners {
     inset: 12% 14%;
     opacity: 1;
   }
@@ -181,8 +179,7 @@ const tag = computed(() => props.product.model.split(' ')[0])
   .frame__scan {
     display: none;
   }
-  .frame:hover .frame__img,
-  :global(.card:focus-within) .frame .frame__img {
+  .frame:hover .frame__img {
     transform: none;
   }
 }

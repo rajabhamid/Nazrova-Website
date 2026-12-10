@@ -1,37 +1,57 @@
 /* ---------------------------------------------------------------------------
-   Research findings shown on the home and about pages.
-   Sources were checked in October 2026. Update figures as new studies appear.
+   "Around the clock" section under the home hero: a typical 24 hours with a
+   Nazrova system, split into daytime and night-time. Edit the wording freely;
+   keep each list in time order.
 --------------------------------------------------------------------------- */
-export const research = [
-  {
-    statement: 'About 6 in 10 burglars said they would pick another target if they saw cameras.',
-    detail:
-      'Researchers at UNC Charlotte interviewed 422 convicted burglars about how they choose a property. Visible cameras and alarms were among the strongest deterrents they named.',
-    source: 'University of North Carolina at Charlotte, burglar decision-making study',
-    url: 'https://www.security.org/security-cameras/deter-crime/'
+export const dayIntro = {
+  title: 'What your cameras do in 24 hours',
+  text: 'A good camera system earns its place long before anything goes wrong. Here is a typical day and night with a Nazrova setup.'
+}
+
+export const dayMoments = {
+  day: {
+    label: 'Daytime',
+    hours: '06:00 to 19:00',
+    moments: [
+      {
+        time: '07:10',
+        title: 'Morning check-in',
+        text: 'Open the app over breakfast and see every camera live, from the front gate to the stock room.'
+      },
+      {
+        time: '11:40',
+        title: 'A delivery at the gate',
+        text: 'A sharp 4MP picture shows the face, the parcel and the vehicle, so there is no doubt about what arrived.'
+      },
+      {
+        time: '15:20',
+        title: 'Looking in from anywhere',
+        text: 'At work or away from home, check on children, parents or staff, and talk through the camera if you need to.'
+      }
+    ]
   },
-  {
-    statement: 'Car parks with CCTV saw crime fall by about half.',
-    detail:
-      'A systematic review of CCTV evaluations found the largest effect in car parks, with a reduction of around 51%. Results were strongest where cameras were combined with better lighting and active monitoring.',
-    source: 'Welsh and Farrington, Campbell Collaboration systematic review',
-    url: 'https://www.clearway.co.uk/news/do-security-cameras-deter-crime/'
-  },
-  {
-    statement: 'The video surveillance market is growing by roughly 10 to 13% a year.',
-    detail:
-      'Analysts value the global market at between USD 70 and 95 billion in 2026, with forecasts of more than USD 200 billion in the early 2030s. Homes and small businesses are a fast-growing share.',
-    source: 'Grand View Research and Fortune Business Insights, 2026 market reports',
-    url: 'https://www.grandviewresearch.com/industry-analysis/video-surveillance-market-report'
-  },
-  {
-    statement: 'AI detection is now standard, even on mid-range cameras.',
-    detail:
-      'Processing on the camera itself means it can tell a person or vehicle from a swaying branch, so phone alerts are fewer and more useful. Industry reports for 2026 describe this as the default, not a premium extra.',
-    source: 'Pelco and LS Vision, 2026 video security trend reports',
-    url: 'https://www.pelco.com/blog/cctv-and-video-security-camera-trends'
+  night: {
+    label: 'Night-time',
+    hours: '19:00 to 06:00',
+    moments: [
+      {
+        time: '19:05',
+        title: 'Night vision switches on',
+        text: 'As the light fades the cameras switch to infrared. Colour models turn on a soft white light to keep the picture in colour.'
+      },
+      {
+        time: '02:15',
+        title: 'Someone at the back wall',
+        text: 'Smart detection picks out a person, not a cat or a swaying branch, and an alert reaches your phone straight away.'
+      },
+      {
+        time: '05:55',
+        title: 'The night, ready to review',
+        text: 'Scroll back by time or by alert, and save a clip for the police or your insurer in a few taps.'
+      }
+    ]
   }
-]
+}
 
 /* ---------------------------------------------------------------------------
    Industry trends shaping the products we recommend (About page)
@@ -71,7 +91,7 @@ export const places = [
       '8-channel PoE recorder with room to add cameras'
     ],
     gains: ['Phone alerts when a person or vehicle approaches', 'Colour video at night with white light', 'Evidence for police and insurance'],
-    products: ['tc-c344s-4mp-dual-light-bullet', 'tc-c34xn-4mp-turret', 'tc-r3108-8ch-poe-nvr']
+    products: ['hikvision-ds-2cd1343g2-liu', 'dahua-ipc-hfw2441s-s', 'hikvision-ds-7604nxi-k1-4p']
   },
   {
     id: 'shops',
@@ -85,7 +105,7 @@ export const places = [
       'A bullet on the entrance and shutter'
     ],
     gains: ['Fewer losses at the till and on the shelves', 'Clear footage to settle customer disputes', 'Check the shop from home after closing'],
-    products: ['tc-c34xn-4mp-turret', 'tc-c35ws-5mp-color-maker-bullet-4mm', 'tc-r3108-8ch-poe-nvr']
+    products: ['dahua-ipc-hdw2441t-s', 'tc-c35ws-5mp-color-maker-bullet-4mm', 'hikvision-ds-7608nxi-k2-8p']
   },
   {
     id: 'offices',
@@ -99,7 +119,7 @@ export const places = [
       'Recorder with separate admin and viewer accounts'
     ],
     gains: ['Know who entered after hours', 'Protect laptops and stored records', 'Recordings for incident reports'],
-    products: ['tc-c34xn-4mp-turret', 'tc-c38ws-8mp-color-maker-bullet-4mm', 'tc-r3108-8ch-poe-nvr']
+    products: ['hikvision-ds-2cd2143g2-is', 'tc-c38ws-8mp-color-maker-bullet-4mm', 'dahua-nvr2108hs-8p-i2']
   },
   {
     id: 'warehouses',
@@ -113,7 +133,7 @@ export const places = [
       'Recorders sized to your camera count'
     ],
     gains: ['Verify deliveries and dispatches', 'Tripwire and perimeter alerts at night', 'Zoom in on vehicles at the far gate'],
-    products: ['tc-h366v-6mp-25x-panoramic-aew-ptz', 'tc-c38us-8mp-motorized-color-maker-bullet', 'tc-c38ws-8mp-color-maker-bullet-4mm']
+    products: ['dahua-sd49425xb-hnr', 'tc-c38us-8mp-motorized-color-maker-bullet', 'dahua-ipc-hfw2849s-s-il']
   },
   {
     id: 'schools',
@@ -127,13 +147,13 @@ export const places = [
       'Recorder with restricted viewing access'
     ],
     gains: ['Control who enters during the day', 'Faster response to incidents', 'Clear privacy rules for staff and visitors'],
-    products: ['tc-c34xn-4mp-turret', 'tc-c344s-4mp-dual-light-bullet', 'tc-r3108-8ch-poe-nvr']
+    products: ['hikvision-ds-2cd2143g2-is', 'tc-c344s-4mp-dual-light-bullet', 'tc-r3108-8ch-poe-nvr']
   },
   {
     id: 'sites',
     label: 'Construction and farms',
     title: 'Protect equipment and materials where there is no power or internet.',
-    text: 'Remote sites often have no mains power or internet, and tools, cable and fuel stay out overnight. Tiandy’s Sunflower solar cameras connect over 4G, track movement, flash red and blue lights and move with you to the next project.',
+    text: 'Remote sites often have no mains power or internet, and tools, cable and fuel stay out overnight. Solar 4G cameras need no mains power or internet line, can flash lights and sound a warning, and move with you to the next project. Where there is power, a 4G camera does the same job without the solar panel.',
     setup: [
       '4G solar pan-tilt cameras on site corners',
       'A panoramic PTZ where mains power is available',
@@ -141,7 +161,7 @@ export const places = [
       'Live view and alerts in the EasyLive Plus app'
     ],
     gains: ['No trenching or mains connection', 'Live view anywhere with mobile signal', 'Reuse cameras on every new site'],
-    products: ['tc-h363u-6mp-4g-solar-pt', 'tc-h366v-6mp-25x-panoramic-aew-ptz', 'tc-c344s-4mp-dual-light-bullet']
+    products: ['tc-h363u-6mp-4g-solar-pt', 'hikvision-ds-2cd1043g2-liduf-4g-sl', 'hikvision-ds-2de4425iw-de-t5']
   }
 ]
 
@@ -258,8 +278,8 @@ export const faqs = [
     a: 'In most places you can record your own property, but rules differ by country. Point cameras at your own space rather than into neighbours’ homes, put up a sign saying CCTV is in use, and keep footage only as long as you need it. We can advise on placement during the survey.'
   },
   {
-    q: 'Which app do I use to watch my Tiandy cameras?',
-    a: 'Tiandy cameras and recorders work with the free EasyLive Plus app on Android and iOS. We install it during handover, add your cameras and show you how to view live video, play back recordings and save clips.'
+    q: 'Which app do I use to watch my cameras?',
+    a: 'Each brand has its own free app for Android and iOS: Hik-Connect for Hikvision, DMSS for Dahua and EasyLive Plus for Tiandy. We install it during handover, add your cameras and show you how to view live video, play back recordings and save clips.'
   },
   {
     q: 'Do you service cameras you did not install?',

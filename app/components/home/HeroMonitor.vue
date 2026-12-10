@@ -337,7 +337,7 @@ onMounted(() => {
   io.observe(wrapEl.value!)
   document.addEventListener('visibilitychange', onVisibility)
 
-  // redraw once fonts are ready so canvas labels use Inter (the brand body font)
+  // redraw once fonts are ready so canvas labels use Plus Jakarta Sans (the site font)
   document.fonts?.ready.then(() => draw(performance.now()))
 
   if (!paused.value) start()
@@ -427,14 +427,15 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .monitor {
-  background: var(--night-2);
+  background: linear-gradient(180deg, #262a30, var(--night-2) 40%);
   border: 1px solid var(--night-line);
   border-radius: var(--radius-lg);
   padding: 10px;
   color: #fff;
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 30px 60px -30px rgba(26, 29, 33, 0.55);
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 50px 90px -40px rgba(0, 0, 0, 0.75),
+    0 0 80px -20px rgba(90, 117, 144, 0.25);
 }
 
 .monitor__screen {

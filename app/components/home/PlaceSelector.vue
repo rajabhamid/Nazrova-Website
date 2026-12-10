@@ -22,17 +22,17 @@ function onKey(e: KeyboardEvent, i: number) {
 </script>
 
 <template>
-  <section class="section places" aria-labelledby="places-title">
+  <section class="section places on-dark" aria-labelledby="places-title">
     <div class="container">
-      <div class="section-head">
-        <h2 id="places-title">Security for every space</h2>
-        <p>
+      <div class="section-head places__head">
+        <h2 id="places-title" v-reveal>Security for every space</h2>
+        <p v-reveal="100">
           Every building is different. Choose the one closest to yours to see a typical Nazrova setup. We
           fine-tune it during the free site survey.
         </p>
       </div>
 
-      <div class="places__layout">
+      <div v-reveal="180" class="places__layout">
         <div class="places__tabs" role="tablist" aria-label="Property type" aria-orientation="vertical">
           <button
             v-for="(p, i) in places"
@@ -41,7 +41,8 @@ function onKey(e: KeyboardEvent, i: number) {
             ref="tabRefs"
             role="tab"
             type="button"
-            class="tab"
+            class="tab lockon"
+            :class="{ 'is-locked': active === i }"
             :aria-selected="active === i"
             :aria-controls="`panel-${p.id}`"
             :tabindex="active === i ? 0 : -1"
@@ -94,7 +95,7 @@ function onKey(e: KeyboardEvent, i: number) {
             <WaButton
               :message="`Hi Nazrova, I'd like advice on a CCTV setup for ${place.label.toLowerCase()}.`"
               label="Ask about this setup"
-              variant="ink"
+              variant="light"
             />
           </div>
         </Transition>
@@ -104,13 +105,24 @@ function onKey(e: KeyboardEvent, i: number) {
 </template>
 
 <style scoped>
+/* A dark "control room" chapter between the light day-and-night and value sections */
 .places {
-  background: var(--fog);
+  position: relative;
+  background-color: var(--night);
+  background-image: radial-gradient(50% 60% at 85% 20%, var(--ir-glow), transparent 70%);
+  color: #fff;
+}
+
+.places__head h2 {
+  color: #fff;
+}
+.places__head p {
+  color: var(--on-night-muted);
 }
 
 .places__layout {
   display: grid;
-  grid-template-columns: minmax(200px, 3fr) minmax(0, 9fr);
+  grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr);
   gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
   align-items: start;
 }
@@ -118,36 +130,43 @@ function onKey(e: KeyboardEvent, i: number) {
 .places__tabs {
   display: flex;
   flex-direction: column;
-  border-left: 2px solid #c9d4de;
+  gap: 0.35rem;
 }
 
 .tab {
+  --lock-inset: -1px;
   position: relative;
   text-align: left;
   padding: 0.85rem 1.1rem;
-  margin-left: -2px;
   border: 0;
-  border-left: 4px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-md);
   font-weight: 600;
   line-height: 1.15;
-  color: var(--steel);
+  color: var(--on-night-muted);
   cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 .tab:hover {
-  color: var(--ink);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
 }
 .tab[aria-selected='true'] {
-  color: var(--ink);
-  border-left-color: var(--night);
-  background: var(--white);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+/* the lock-on corners only mark the selected tab, not every hover */
+.tab:not(.is-locked):hover::before,
+.tab:not(.is-locked):focus-within::before {
+  opacity: 0;
 }
 
 .panel {
-  max-width: 48rem;
+  max-width: 50rem;
 }
 .panel:focus-visible {
   outline-offset: 8px;
@@ -155,23 +174,24 @@ function onKey(e: KeyboardEvent, i: number) {
 
 .panel__title {
   font-size: var(--fs-xl);
-  line-height: 1.08;
+  line-height: 1.1;
   max-width: 24ch;
+  color: #fff;
 }
 
 .panel__text {
   margin-top: 1rem;
-  color: var(--steel);
+  color: var(--on-night-muted);
   font-size: var(--fs-md);
-  line-height: 1.45;
+  line-height: 1.5;
   max-width: 40rem;
 }
 
 .panel h4 {
-  font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
+  font-weight: 650;
+  margin-bottom: 0.8rem;
+  color: #fff;
 }
 
 .panel__cols {
@@ -180,7 +200,7 @@ function onKey(e: KeyboardEvent, i: number) {
   gap: 2rem;
   margin-top: 2rem;
   padding-top: 1.75rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--night-line);
 }
 
 .ticks {
@@ -188,7 +208,8 @@ function onKey(e: KeyboardEvent, i: number) {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.6rem;
+  color: var(--on-night);
 }
 .ticks li {
   display: grid;
@@ -196,8 +217,8 @@ function onKey(e: KeyboardEvent, i: number) {
   gap: 0.6rem;
 }
 .ticks svg {
-  margin-top: 0.2rem;
-  color: var(--slate);
+  margin-top: 0.25rem;
+  color: var(--ir);
 }
 
 .panel__products {
@@ -215,42 +236,55 @@ function onKey(e: KeyboardEvent, i: number) {
 .mini {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
-  border: 1px solid var(--line);
+  gap: 0.75rem;
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  border: 1px solid var(--night-line);
   border-radius: var(--radius-md);
-  background: var(--white);
+  background: var(--night-2);
+  color: var(--on-night);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.9375rem;
   line-height: 1.25;
-  max-width: 20rem;
+  max-width: 21rem;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 .mini:hover {
-  border-color: var(--night);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
 }
 .mini__img {
   display: block;
   flex: none;
-  width: 56px;
-  height: 42px;
+  width: 60px;
+  height: 44px;
   border-radius: 6px;
   background: #fff;
   overflow: hidden;
 }
 
-.panel-enter-active,
+/* Switching property type: the new setup pulls into focus */
+.panel-enter-active {
+  transition:
+    opacity 0.35s ease,
+    filter 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
 .panel-leave-active {
   transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
+    opacity 0.15s ease,
+    filter 0.15s ease;
 }
 .panel-enter-from {
   opacity: 0;
-  transform: translateY(6px);
+  filter: blur(8px);
+  transform: translateY(8px);
 }
 .panel-leave-to {
   opacity: 0;
+  filter: blur(4px);
 }
 
 @media (max-width: 860px) {
@@ -260,25 +294,19 @@ function onKey(e: KeyboardEvent, i: number) {
   .places__tabs {
     flex-direction: row;
     overflow-x: auto;
-    border-left: 0;
-    border-bottom: 2px solid var(--line);
     scrollbar-width: none;
     margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
+    padding: 0.5rem var(--gutter);
+  }
+  .places__tabs::-webkit-scrollbar {
+    display: none;
   }
   .tab {
+    --lock-inset: 0px;
     flex: none;
-    margin-left: 0;
-    margin-bottom: -2px;
-    border-left: 0;
-    border-bottom: 4px solid transparent;
-    font-size: 1.125rem;
-    padding: 0.75rem 0.9rem;
+    font-size: 1.0625rem;
+    padding: 0.7rem 1rem;
     white-space: nowrap;
-  }
-  .tab[aria-selected='true'] {
-    border-bottom-color: var(--night);
-    background: none;
   }
 }
 @media (max-width: 560px) {

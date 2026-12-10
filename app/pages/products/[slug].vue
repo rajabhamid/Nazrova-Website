@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { products, getProduct, getCategory } from '~/data/products'
+import { products, getProduct, getCategory, getBrand } from '~/data/products'
 
 const route = useRoute()
 const product = computed(() => getProduct(String(route.params.slug)))
@@ -10,12 +10,16 @@ if (!product.value) {
 
 const p = product.value!
 const category = getCategory(p.category)
+const brand = getBrand(p.brand)
 const { productMessage } = useWhatsApp()
 
+// Same type from the same brand first, then the same type from other brands
 const related = computed(() => {
-  const same = products.filter((x) => x.category === p.category && x.slug !== p.slug)
-  const others = products.filter((x) => x.category !== p.category && x.bestFor.some((b) => p.bestFor.includes(b)))
-  return [...same, ...others].slice(0, 3)
+  const others = products.filter((x) => x.slug !== p.slug)
+  const sameBrand = others.filter((x) => x.category === p.category && x.brand === p.brand)
+  const otherBrands = others.filter((x) => x.category === p.category && x.brand !== p.brand)
+  const similar = others.filter((x) => x.category !== p.category && x.bestFor.some((b) => p.bestFor.includes(b)))
+  return [...sameBrand, ...otherBrands, ...similar].slice(0, 3)
 })
 
 useSeoMeta({
@@ -46,14 +50,19 @@ useHead({
 
 <template>
   <div v-if="product">
-    <section class="detail">
+    <!-- Dark top band, like the page intros: corners close in and the product settles into focus -->
+    <section class="detail on-dark" data-hero>
+      <span class="detail__corner detail__corner--tl" aria-hidden="true" />
+      <span class="detail__corner detail__corner--tr" aria-hidden="true" />
       <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
           <NuxtLink to="/">Home</NuxtLink>
           <span aria-hidden="true">/</span>
           <NuxtLink to="/products">Products</NuxtLink>
           <span aria-hidden="true">/</span>
-          <NuxtLink :to="{ path: '/products', query: { category: p.category } }">{{ category?.label }}</NuxtLink>
+          <NuxtLink :to="{ path: '/products', query: { brand: brand?.id } }">{{ p.brand }}</NuxtLink>
+          <span aria-hidden="true">/</span>
+          <NuxtLink :to="{ path: '/products', query: { brand: brand?.id, category: p.category } }">{{ category?.label }}</NuxtLink>
         </nav>
 
         <div class="detail__grid">
@@ -93,7 +102,7 @@ useHead({
     <section class="section-sm specs-wrap">
       <div class="container specs__grid">
         <div class="prose">
-          <h2>About this camera</h2>
+          <h2>About this {{ p.category === 'recorder' ? 'recorder' : 'camera' }}</h2>
           <p v-for="(d, i) in p.description" :key="i">{{ d }}</p>
 
           <h3>Features</h3>
@@ -122,9 +131,8 @@ useHead({
             </table>
           </div>
           <p class="specs__note">
-            Specifications from Tiandy’s published product information. Tiandy offers lens and housing variants of
-            many models, so we confirm the exact version in your quotation.
-            <a :href="p.source" target="_blank" rel="noopener">View on Tiandy’s website</a>.
+            Specifications from {{ p.brand }}’s published product information. {{ p.brand }} offers lens, housing and
+            regional variants of many models, so we confirm the exact version in your quotation.
           </p>
         </div>
       </div>
@@ -379,5 +387,96 @@ useHead({
   .related__grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Dark top band (matches the page intros) ---------- */
+.detail {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--night);
+  background-image: radial-gradient(45% 70% at 30% 60%, var(--ir-glow), transparent 70%);
+  color: #fff;
+}
+.detail__corner {
+  --size: clamp(22px, 2.6vw, 40px);
+  --off: clamp(10px, 1.4vw, 22px);
+  position: absolute;
+  top: var(--off);
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid rgba(255, 255, 255, 0.26);
+  border-bottom: 0;
+  pointer-events: none;
+  animation: corner-in 0.9s var(--ease-out) both;
+}
+.detail__corner--tl {
+  left: var(--off);
+  border-right: 0;
+  border-top-left-radius: 10px;
+  --dx: -14px;
+}
+.detail__corner--tr {
+  right: var(--off);
+  border-left: 0;
+  border-top-right-radius: 10px;
+  --dx: 14px;
+}
+@keyframes corner-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), -14px);
+  }
+}
+.detail__media {
+  border-color: var(--night-line);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+  animation: settle 1s var(--ease-out) 0.1s both;
+}
+.detail__info {
+  animation: settle 1s var(--ease-out) 0.25s both;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(16px);
+  }
+}
+.crumbs,
+.crumbs a {
+  color: var(--on-night-muted);
+}
+.crumbs a {
+  text-underline-offset: 3px;
+}
+.crumbs a:hover {
+  color: #fff;
+}
+.detail__cat {
+  color: var(--ir);
+}
+.detail__info h1 {
+  color: #fff;
+  font-weight: 800;
+}
+.detail__model,
+.detail__summary {
+  color: var(--on-night-muted);
+}
+.detail__key,
+.detail__best {
+  color: var(--on-night);
+}
+.detail__key svg {
+  color: var(--ir);
+}
+/* the action panel stays light so it stands out on the dark band */
+.detail__buy {
+  background: #fff;
+  color: var(--ink);
+}
+.detail__best li {
+  border-color: var(--night-line);
+  background: var(--night-2);
 }
 </style>

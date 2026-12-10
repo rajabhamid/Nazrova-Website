@@ -14,7 +14,7 @@ useHead({
         telephone: site.phoneHref,
         email: site.email,
         address: site.address,
-        description: 'Tiandy CCTV camera supply, installation and support for homes and businesses.'
+        description: 'CCTV camera supply, installation and support for homes and businesses, with Hikvision, Dahua and Tiandy systems.'
       })
     }
   ]

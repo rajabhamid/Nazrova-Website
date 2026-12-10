@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Shows a product photo with graceful fallbacks:
- * 1. local copy (after `npm run images`), 2. Tiandy's online photo, 3. neutral illustration.
+ * 1. local copy (after `npm run images`), 2. the maker's online photo, 3. neutral illustration.
  */
 import type { Product } from '~/data/products'
 import localImages from '~/data/product-images.json'

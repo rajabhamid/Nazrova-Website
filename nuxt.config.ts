@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { products } from './app/data/products'
 
 // Base path the site is served from: '/' on your own domain, '/Nazrova-Website/' on GitHub Pages.
 // The GitHub Pages deploy sets NUXT_APP_BASE_URL automatically.
@@ -8,12 +9,9 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-10-01',
   devtools: { enabled: false },
 
-  // Fonts are self-hosted from npm (@fontsource), so no requests go to Google
-  css: [
-    '@fontsource-variable/inter-tight/index.css',
-    '@fontsource-variable/inter/index.css',
-    '~/assets/css/main.css'
-  ],
+  // Fonts are self-hosted from npm (@fontsource), so no requests go to Google.
+  // One family, Plus Jakarta Sans, sets headlines and body text.
+  css: ['@fontsource-variable/plus-jakarta-sans/index.css', '~/assets/css/main.css'],
 
   // Use plain file names for components (e.g. <HeroMonitor />, <WaButton />)
   components: [{ path: '~/components', pathPrefix: false }],
@@ -37,6 +35,15 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` },
         { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }
+      ],
+      // Turn on scroll-reveal styles only when JavaScript runs and the visitor allows motion,
+      // so content is never hidden for anyone else.
+      script: [
+        {
+          innerHTML:
+            "if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reveal-on')",
+          tagPosition: 'head'
+        }
       ]
     },
     pageTransition: { name: 'page', mode: 'out-in' }
@@ -47,7 +54,16 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/products', '/about', '/contact', '/privacy-policy']
+      // Every product page is listed here: the products page shows 12 at a time,
+      // so following links alone would miss the products on later pages.
+      routes: [
+        '/',
+        '/products',
+        '/about',
+        '/contact',
+        '/privacy-policy',
+        ...products.map((p) => `/products/${p.slug}`)
+      ]
     }
   }
 })

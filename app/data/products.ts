@@ -1,12 +1,46 @@
 /* ==========================================================================
-   Nazrova product catalogue: Tiandy cameras and recorders.
-   Specifications are taken from Tiandy's published product pages and
-   datasheets (see `source` on each product). Check them against the
-   current datasheet before quoting, as Tiandy revises models over time.
+   Nazrova product catalogue: cameras and recorders from several brands.
+   Hikvision and Dahua products live in products-hikvision.ts and
+   products-dahua.ts; Tiandy products are below. Specifications come from each
+   maker's published product pages and datasheets (see `source` on each
+   product). Check them against the current datasheet before quoting, as makers
+   revise models over time.
+
+   To add a brand: add it to `brands`, create a products-<brand>.ts file like
+   the others and add its list to `products` at the bottom of this file.
    ========================================================================== */
 import tiandyImages from './tiandy-images.json'
+import { hikvisionProducts } from './products-hikvision'
+import { dahuaProducts } from './products-dahua'
 
 export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder'
+
+export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy'
+
+export interface Brand {
+  /** used in links, e.g. /products?brand=hikvision */
+  id: string
+  name: BrandName
+  description: string
+}
+
+export const brands: Brand[] = [
+  {
+    id: 'hikvision',
+    name: 'Hikvision',
+    description: 'ColorVu and AcuSense cameras, DarkFighter PTZs and AcuSense recorders.'
+  },
+  {
+    id: 'dahua',
+    name: 'Dahua',
+    description: 'WizSense cameras with smart dual light, Starlight PTZs and WizSense recorders.'
+  },
+  {
+    id: 'tiandy',
+    name: 'Tiandy',
+    description: 'Color Maker and Super Starlight cameras, solar 4G cameras and AI recorders.'
+  }
+]
 
 export interface Category {
   id: CategoryId
@@ -16,12 +50,12 @@ export interface Category {
 
 export interface Product {
   slug: string
-  brand: 'Tiandy'
+  brand: BrandName
   model: string
   series: string
   name: string
   category: CategoryId
-  /** Tiandy product photo (online). A local copy is used when `npm run images` has been run. */
+  /** Maker's product photo (online). A local copy is used when `npm run images` has been run. */
   imageRemote: string
   /** Neutral illustration shown if the photo cannot load */
   fallback: string
@@ -33,6 +67,7 @@ export interface Product {
   bestFor: string[]
   inTheBox?: string[]
   placement: string
+  /** Where the specifications came from. Kept for reference only; not shown on the site. */
   source: string
   featured?: boolean
 }
@@ -49,7 +84,7 @@ export const categories: Category[] = [
 const imageMap = tiandyImages as Record<string, string>
 const img = (slug: string) => imageMap[slug] ?? ''
 
-export const products: Product[] = [
+const tiandyProducts: Product[] = [
   {
     slug: 'tc-c320n-ak-i3w-2-8mm',
     brand: 'Tiandy',
@@ -1074,8 +1109,7 @@ export const products: Product[] = [
     features: ['Remote zoom and focus', 'Colour or infrared night modes', 'Human and vehicle classification', 'Built-in microphone'],
     bestFor: ['Car parks', 'Perimeters', 'Warehouses'],
     placement: 'Outdoor',
-    source: 'https://en.tiandy.com/products/10/',
-    featured: true
+    source: 'https://en.tiandy.com/products/10/'
   },
   {
     slug: 'tc-c38us-lk-i8-motorized',
@@ -1455,8 +1489,7 @@ export const products: Product[] = [
     features: ['4G connection, no internet line needed', 'Fixed wide view plus tracking lens', 'Red and blue warning lights and alarm sound', 'Two-way audio', 'Works with the EasyLive Plus app'],
     bestFor: ['Farms', 'Construction sites', 'Empty plots'],
     placement: 'Outdoor',
-    source: 'https://en.tiandy.com/sunflower-solar-battery-integrated-camera/68386678.html',
-    featured: true
+    source: 'https://en.tiandy.com/sunflower-solar-battery-integrated-camera/68386678.html'
   },
   {
     slug: 'tc-r3104-4ch-poe-nvr',
@@ -1814,6 +1847,9 @@ export const products: Product[] = [
   }
 ]
 
+/** Every product, grouped by brand in the order of `brands` */
+export const products: Product[] = [...hikvisionProducts, ...dahuaProducts, ...tiandyProducts]
+
 /** Categories that currently have at least one product (empty ones are hidden on the site) */
 export const activeCategories = categories.filter((c) => products.some((p) => p.category === c.id))
 
@@ -1823,4 +1859,8 @@ export function getProduct(slug: string) {
 
 export function getCategory(id: CategoryId) {
   return categories.find((c) => c.id === id)
+}
+
+export function getBrand(name: BrandName) {
+  return brands.find((b) => b.name === name)
 }

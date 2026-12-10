@@ -68,13 +68,13 @@ onBeforeUnmount(cancelHover)
     <div class="container">
       <div class="process__head">
         <div>
-          <p class="label process__eyebrow">{{ processIntro.eyebrow }}</p>
-          <h2 id="process-title">{{ processIntro.title }}</h2>
+          <p v-reveal class="label process__eyebrow">{{ processIntro.eyebrow }}</p>
+          <h2 id="process-title" v-reveal="60">{{ processIntro.title }}</h2>
         </div>
-        <p class="process__intro">{{ processIntro.text }}</p>
+        <p v-reveal="140" class="process__intro">{{ processIntro.text }}</p>
       </div>
 
-      <div class="process__body">
+      <div v-reveal="200" class="process__body">
         <div class="steps" role="tablist" aria-label="Steps" aria-orientation="vertical" @mouseleave="cancelHover">
           <button
             v-for="(s, i) in process"
@@ -212,7 +212,7 @@ onBeforeUnmount(cancelHover)
   color: var(--steel);
   font-size: 0.9375rem;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -260,15 +260,18 @@ onBeforeUnmount(cancelHover)
   grid-area: 1 / 1;
   opacity: 0;
   visibility: hidden;
+  filter: blur(6px);
   transform: translateY(10px);
   transition:
-    opacity 0.28s ease,
-    transform 0.28s ease,
-    visibility 0s linear 0.28s;
+    opacity 0.3s ease,
+    filter 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out),
+    visibility 0s linear 0.3s;
 }
 .panel.is-active {
   opacity: 1;
   visibility: visible;
+  filter: none;
   transform: none;
   transition-delay: 0s;
 }
@@ -285,7 +288,7 @@ onBeforeUnmount(cancelHover)
   width: 68px;
   height: 68px;
   border-radius: 16px;
-  background: var(--slate);
+  background: var(--night);
   color: #fff;
 }
 
@@ -294,7 +297,7 @@ onBeforeUnmount(cancelHover)
   font-weight: 400;
   letter-spacing: -0.03em;
   color: #8a969e;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: proportional-nums;
 }
 
 .panel__title {

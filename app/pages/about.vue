@@ -26,22 +26,23 @@ const promises = [
   }
 ]
 
-const tiandyReasons = [
+// The brands we install. Keep these to features each maker publishes.
+const brandReasons = [
   {
-    title: 'Colour at night',
-    text: 'Many Tiandy models pair infrared with white light, so cameras can record in colour after dark when it matters, such as the colour of a car or a jacket.'
+    title: 'Hikvision',
+    text: 'ColorVu cameras keep the picture in colour at night with very bright F1.0 lenses, and AcuSense picks out people and vehicles from other movement. Systems are viewed in the free Hik-Connect app.'
   },
   {
-    title: 'Detection built in',
-    text: 'Human and vehicle detection runs on the camera itself across the range we stock, from entry-level turrets to professional 4K bullets.'
+    title: 'Dahua',
+    text: 'WizSense cameras run person and vehicle detection on the camera, Smart Dual Light adds a warm light for colour after dark, and Starlight PTZs see in very low light. Systems are viewed in the free DMSS app.'
   },
   {
-    title: 'Storage that goes further',
-    text: 'Tiandy’s S+265 compression reduces the space recordings take, and Tiandy states savings of up to 75% on its recorders. That means more days of footage on the same hard drive.'
+    title: 'Tiandy',
+    text: 'Color Maker cameras pair infrared with white light, S+265 compression stretches storage further, and solar 4G cameras cover sites with no power. Systems are viewed in the free EasyLive Plus app.'
   },
   {
-    title: 'One app for everything',
-    text: 'Cameras and recorders work with the EasyLive Plus app on Android and iOS, and support ONVIF so systems can grow with other compatible equipment.'
+    title: 'Mixed systems',
+    text: 'Many cameras and recorders support the ONVIF standard, so we can often add new cameras to a system you already have. We check compatibility before we quote.'
   }
 ]
 
@@ -75,10 +76,10 @@ const roles = [
     <section class="section story" aria-labelledby="story-title">
       <div class="container two-col">
         <div>
-          <p class="label story__label">About Nazrova</p>
-          <h2 id="story-title" class="story__tagline">We see what others miss<span class="dot">.</span></h2>
+          <p v-reveal class="label story__label">About Nazrova</p>
+          <h2 id="story-title" v-reveal="60" class="story__tagline">We see what others miss<span class="dot">.</span></h2>
         </div>
-        <div class="prose story__prose">
+        <div v-reveal="150" class="prose story__prose">
           <p>
             Nazrova is a security services and solutions group specialising in CCTV and smart surveillance. We design,
             install and maintain security camera systems for homes, offices, shops, warehouses and industrial sites.
@@ -98,10 +99,10 @@ const roles = [
     <section class="section promises" aria-labelledby="promises-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="promises-title">What we promise every customer</h2>
+          <h2 id="promises-title" v-reveal>What we promise every customer</h2>
         </div>
-        <ul class="promises__list">
-          <li v-for="p in promises" :key="p.title">
+        <ul v-reveal="120" class="promises__list">
+          <li v-for="p in promises" :key="p.title" class="lockon">
             <h3>{{ p.title }}</h3>
             <p>{{ p.text }}</p>
           </li>
@@ -109,18 +110,18 @@ const roles = [
       </div>
     </section>
 
-    <section class="section why" aria-labelledby="why-title">
+    <section class="section why on-dark" aria-labelledby="why-title">
       <div class="container two-col">
         <div>
-          <h2 id="why-title">Why we install Tiandy</h2>
-          <p class="lede why__lede">
-            We supply and install Tiandy cameras and recorders because they give our customers professional features
-            at fair prices, with a range that covers everything from a single front door to a remote solar-powered site.
+          <h2 id="why-title" v-reveal>The brands we install</h2>
+          <p v-reveal="100" class="lede why__lede">
+            We are not tied to one maker. We supply and install Hikvision, Dahua and Tiandy, and recommend whichever
+            fits your site, your budget and the app you prefer, from a single front door to a remote solar-powered site.
           </p>
-          <NuxtLink to="/products" class="btn btn--outline why__cta">Browse Tiandy cameras</NuxtLink>
+          <NuxtLink to="/products" class="btn btn--light why__cta">Browse all products</NuxtLink>
         </div>
-        <dl class="trends">
-          <div v-for="t in tiandyReasons" :key="t.title" class="trends__row">
+        <dl v-reveal="150" class="trends">
+          <div v-for="t in brandReasons" :key="t.title" class="trends__row">
             <dt>{{ t.title }}</dt>
             <dd>{{ t.text }}</dd>
           </div>
@@ -131,22 +132,21 @@ const roles = [
     <section class="section market" aria-labelledby="market-title">
       <div class="container two-col">
         <div>
-          <h2 id="market-title">How security cameras are changing</h2>
-          <p class="lede market__lede">
-            Analysts value the global video surveillance market at between USD 70 and 95 billion in 2026, growing by
-            roughly 10 to 13% a year. Homes and small businesses are a fast-growing share, because cameras now cost less,
-            see more and alert you directly on your phone.
+          <h2 id="market-title" v-reveal>How security cameras are changing</h2>
+          <p v-reveal="100" class="lede market__lede">
+            Security cameras have changed a great deal in the last few years. They are sharper, see in colour at night,
+            recognise what they are looking at and send what matters straight to your phone.
           </p>
-          <p class="market__sources">
-            Sources:
-            <a href="https://www.grandviewresearch.com/industry-analysis/video-surveillance-market-report" target="_blank" rel="noopener">Grand View Research</a>,
-            <a href="https://www.fortunebusinessinsights.com/video-surveillance-market-102673" target="_blank" rel="noopener">Fortune Business Insights</a>,
-            <a href="https://www.pelco.com/blog/cctv-and-video-security-camera-trends" target="_blank" rel="noopener">Pelco 2026 trends</a>.
+          <p v-reveal="160" class="market__more">
+            A camera system used to be a recorder in a cupboard that nobody checked until something went wrong. Today it is
+            something you look at every day, and the difference between a basic setup and a good one comes down to
+            choosing the right cameras and putting them in the right places. These are the changes we plan every system
+            around.
           </p>
         </div>
         <div>
-          <p class="market__intro">Four changes shape the systems we recommend:</p>
-          <dl class="trends">
+          <p v-reveal class="market__intro">Four changes shape the systems we recommend:</p>
+          <dl v-reveal="120" class="trends">
             <div v-for="t in trends" :key="t.title" class="trends__row">
               <dt>{{ t.title }}</dt>
               <dd>{{ t.text }}</dd>
@@ -161,11 +161,11 @@ const roles = [
     <section class="section roles" aria-labelledby="roles-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="roles-title">The people you will deal with</h2>
-          <p>Three teams, one WhatsApp number. You always know who is responsible for what.</p>
+          <h2 id="roles-title" v-reveal>The people you will deal with</h2>
+          <p v-reveal="100">Three teams, one WhatsApp number. You always know who is responsible for what.</p>
         </div>
-        <ul class="roles__list">
-          <li v-for="r in roles" :key="r.title">
+        <ul v-reveal="150" class="roles__list">
+          <li v-for="r in roles" :key="r.title" class="lockon">
             <span class="roles__icon"><UiIcon :name="r.icon" :size="24" /></span>
             <h3>{{ r.title }}</h3>
             <p>{{ r.text }}</p>
@@ -193,7 +193,7 @@ const roles = [
 .story__label {
   margin-bottom: 1rem;
 }
-/* Tagline: Inter Tight Bold, uppercase */
+/* Tagline: ExtraBold, uppercase */
 .story__tagline {
   font-weight: 700;
   text-transform: uppercase;
@@ -208,7 +208,7 @@ const roles = [
 }
 
 .promises {
-  background: var(--paper);
+  background: var(--fog);
 }
 .promises__list {
   list-style: none;
@@ -242,19 +242,16 @@ const roles = [
 }
 
 .market {
-  background: var(--paper);
+  background: var(--white);
 }
 
 .market__lede {
   margin-top: 1.25rem;
 }
-.market__sources {
+.market__more {
   margin-top: 1rem;
-  font-size: var(--fs-sm);
   color: var(--steel);
-}
-.market__sources a {
-  color: var(--ink);
+  max-width: 36rem;
 }
 .market__intro {
   font-weight: 600;
@@ -281,7 +278,7 @@ const roles = [
 }
 
 .roles {
-  background: var(--paper);
+  background: var(--white);
 }
 .roles__list {
   list-style: none;
@@ -319,5 +316,35 @@ const roles = [
   .promises__list li:nth-child(2) {
     border-top: 1px solid var(--line);
   }
+}
+
+/* The brands section is a dark chapter, like "Security for every space" on the home page */
+.why {
+  background-color: var(--night);
+  background-image: radial-gradient(50% 60% at 85% 15%, var(--ir-glow), transparent 70%);
+  color: #fff;
+}
+.why h2 {
+  color: #fff;
+}
+.why__lede {
+  color: var(--on-night-muted);
+}
+.why .trends {
+  border-top-color: rgba(255, 255, 255, 0.7);
+}
+.why .trends__row {
+  border-bottom-color: var(--night-line);
+}
+.why .trends__row dt {
+  color: #fff;
+}
+.why .trends__row dd {
+  color: var(--on-night-muted);
+}
+
+.promises__list li,
+.roles__list li {
+  --lock-inset: -6px;
 }
 </style>

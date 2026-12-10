@@ -65,7 +65,7 @@ function submit() {
 
     <section class="section contact">
       <div class="container contact__grid">
-        <form class="form" novalidate @submit.prevent="submit">
+        <form v-reveal class="form" novalidate @submit.prevent="submit">
           <h2 class="form__title">Send your enquiry on WhatsApp</h2>
           <p class="form__intro">Fields marked “required” must be filled in. Everything else helps us reply faster.</p>
 
@@ -142,7 +142,7 @@ function submit() {
           </div>
         </form>
 
-        <aside class="direct" aria-labelledby="direct-title">
+        <aside v-reveal="120" class="direct" aria-labelledby="direct-title">
           <h2 id="direct-title" class="direct__title">Other ways to reach us</h2>
           <ul class="direct__list">
             <li>
@@ -408,5 +408,10 @@ function submit() {
   .field-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Fog behind the form so the white card reads clearly under the dark intro */
+.contact {
+  background: var(--fog);
 }
 </style>

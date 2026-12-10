@@ -1,13 +1,18 @@
 /**
- * Downloads the Tiandy product photos listed in app/data/tiandy-images.json
- * into public/images/products/, so the site serves them from your own domain.
+ * Downloads the product photos listed in app/data/tiandy-images.json and
+ * app/data/brand-images.json (Hikvision, Dahua) into public/images/products/,
+ * so the site serves them from your own domain.
  *
  * Run once (and again after adding products):  npm run images
  */
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises'
 
 const root = new URL('../', import.meta.url)
-const sources = JSON.parse(await readFile(new URL('app/data/tiandy-images.json', root), 'utf8'))
+const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8').catch(() => '{}'))
+const sources = {
+  ...(await readJson('app/data/tiandy-images.json')),
+  ...(await readJson('app/data/brand-images.json'))
+}
 const outDir = new URL('public/images/products/', root)
 await mkdir(outDir, { recursive: true })
 

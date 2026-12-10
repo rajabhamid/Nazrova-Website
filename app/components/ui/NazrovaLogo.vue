@@ -44,6 +44,11 @@ withDefaults(defineProps<{ variant?: 'lockup' | 'wordmark' | 'symbol'; inverse?:
   width: auto;
   max-width: none;
 }
+.nz svg * {
+  transition:
+    fill 0.35s ease,
+    stroke 0.35s ease;
+}
 .nz__corners {
   stroke: var(--slate);
 }

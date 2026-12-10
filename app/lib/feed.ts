@@ -849,7 +849,7 @@ export function drawRule(ctx: Ctx, rule: Rule, active: boolean, ui: number, t: n
 }
 
 function tag(ctx: Ctx, text: string, x: number, y: number, color: string, ui: number) {
-  ctx.font = `600 ${11.5 * ui}px "Inter Variable", "Inter", system-ui, sans-serif`
+  ctx.font = `600 ${11.5 * ui}px "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif`
   const w = ctx.measureText(text).width + 10 * ui
   ctx.shadowBlur = 0
   ctx.fillStyle = color
@@ -898,7 +898,7 @@ export function drawBox(
   ctx.lineTo(x, y + h - len)
   ctx.stroke()
   ctx.shadowBlur = 0
-  ctx.font = `600 ${12.5 * ui}px "Inter Variable", "Inter", system-ui, sans-serif`
+  ctx.font = `600 ${12.5 * ui}px "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif`
   const text = `${b.label} ${conf}%`
   const tw = ctx.measureText(text).width + 12 * ui
   ctx.fillStyle = color

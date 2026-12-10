@@ -5,6 +5,9 @@ const { site } = useAppConfig()
 const { link } = useWhatsApp()
 const year = new Date().getFullYear()
 
+// The footer lists the everyday hours only; lines marked footer: false stay on the contact page
+const footerHours = computed(() => site.hours.filter((h) => h.footer !== false))
+
 const socials = computed(() =>
   [
     { name: 'facebook', label: 'Facebook', href: site.social.facebook },
@@ -69,13 +72,9 @@ const socials = computed(() =>
             <UiIcon name="mail" :size="18" />
             <a :href="`mailto:${site.email}`">{{ site.email }}</a>
           </li>
-          <li>
-            <UiIcon name="pin" :size="18" />
-            <span>{{ site.address }}</span>
-          </li>
-          <li v-for="h in site.hours" :key="h.days">
+          <li v-for="h in footerHours" :key="h.days">
             <UiIcon name="clock" :size="18" />
-            <span>{{ h.days }}: {{ h.time }}</span>
+            <span>{{ h.days }}: <span class="footer__time">{{ h.time }}</span></span>
           </li>
         </ul>
       </div>
@@ -86,8 +85,8 @@ const socials = computed(() =>
         <li v-for="item in site.services" :key="item">{{ item }}</li>
       </ul>
       <p>
-        © {{ year }} Nazrova. All rights reserved. Tiandy and Tiandy product names are trademarks of Tiandy
-        Technologies Co., Ltd.
+        © {{ year }} Nazrova. All rights reserved. Brand and product names shown on this site are trademarks of
+        their respective owners.
       </p>
       <NuxtLink to="/privacy-policy">Privacy policy</NuxtLink>
     </div>
@@ -101,6 +100,11 @@ const socials = computed(() =>
   padding-top: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   font-size: 0.95rem;
+}
+
+/* keep a time range on one line, so it wraps after the days rather than mid-range */
+.footer__time {
+  white-space: nowrap;
 }
 
 .footer__grid {

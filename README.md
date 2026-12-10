@@ -8,7 +8,7 @@ Every "buy" action is replaced by a WhatsApp Business chat with the product or e
 | Element | Where it lives |
 | --- | --- |
 | Colours: Night `#1A1D21`, Signal Orange `#F5862A`, White, Ink `#121417`, Graphite `#4A5058`, Slate `#5A7590`, Mist `#DCE5EC`, Fog `#F2F4F6` | `app/assets/css/main.css` (tokens at the top) |
-| Fonts: Inter Tight (headlines, logo, labels) and Inter (body), self-hosted | `nuxt.config.ts`, `app/assets/css/main.css` |
+| Font: Plus Jakarta Sans for headlines and body text, self-hosted | `nuxt.config.ts`, `app/assets/css/main.css` |
 | Logo: lockup, wordmark with orange dot, Focus N symbol (vector paths) | `app/components/ui/NazrovaLogo.vue`, `public/favicon.svg` |
 | Name, descriptor, tagline, services line | `app/app.config.ts` |
 
@@ -19,10 +19,10 @@ never for large areas or body text. Uppercase is for taglines and short labels o
 
 | Route | What it contains |
 | --- | --- |
-| `/` | Interactive camera-feed hero, research findings, "Security for every space" property selector, value of a camera system, featured cameras, how we work, FAQs, call to action |
-| `/products` | 55 Tiandy cameras and recorders with category filters and search (filters are kept in the URL, e.g. `/products?category=solar`) |
+| `/` | Interactive camera-feed hero, "What your cameras do in 24 hours" day-and-night timeline, "Security for every space" property selector, value of a camera system, how we work, featured cameras, FAQs, call to action |
+| `/products` | Hikvision, Dahua and Tiandy cameras and recorders, with a search bar and a side menu of brands and product types (filters are kept in the URL, e.g. `/products?brand=dahua&category=ptz`) |
 | `/products/[slug]` | Product detail page with specifications, features, box contents and related products |
-| `/about` | About Nazrova, promises, why Tiandy, industry trends, process and team roles |
+| `/about` | About Nazrova, promises, the brands we install, industry trends, process and team roles |
 | `/contact` | Enquiry form that opens WhatsApp with the message written, plus phone, email, address and hours |
 | `/privacy-policy` | Privacy policy written for a CCTV installer |
 
@@ -63,50 +63,62 @@ Open **`app/app.config.ts`** and replace the placeholder details. Every button a
 whatsappNumber: '15550001234',   // international format, digits only, no + or spaces
 phoneDisplay: '+1 555 000 1234',
 phoneHref: '+15550001234',
-email: 'hello@nazrova.com',
-address: '...',
-hours: [...],
+email: 'info@nazrova.com',
+address: '...',                  // shown on the contact page only
+hours: [...],                    // footer: false keeps a line off the footer
 mapEmbedUrl: '',                 // optional Google Maps embed URL; the map stays hidden until set
 social: { ... }                  // remove any you don't use
 ```
 
 Also update `url` (your domain) and review `app/pages/privacy-policy.vue`. The policy is a solid starting template, but have it checked against the data protection law where you operate.
 
-## Product catalogue (Tiandy)
+## Product catalogue (Hikvision, Dahua and Tiandy)
 
-The catalogue lists nine real Tiandy models across six categories. Specifications come from Tiandy's published product
-pages and datasheets; each product links to its source page from its detail page. Tiandy revises models, so check the
-current datasheet before quoting.
+The catalogue lists real models from three brands: 8 Hikvision, 5 Dahua and 55 Tiandy cameras and recorders, across six
+product types. Specifications come from each maker's published product pages and datasheets; each product keeps its
+`source` link in the data file for your reference, and the site itself does not show it. Makers revise models and sell
+regional variants, so check the current datasheet before quoting.
+
+The products page has a search bar and a side menu of brands. Choosing a brand opens its product types. Filters are
+kept in the address, so you can link straight to them, e.g. `/products?brand=hikvision&category=bullet`.
 
 | To change… | Edit |
 | --- | --- |
-| Products, specs, categories | `app/data/products.ts` |
-| Product photo links | `app/data/tiandy-images.json` |
-| Property setups, research findings, process steps, FAQs | `app/data/content.ts` |
+| Brands and their descriptions, categories, Tiandy products | `app/data/products.ts` |
+| Hikvision products | `app/data/products-hikvision.ts` |
+| Dahua products | `app/data/products-dahua.ts` |
+| Product photo links | `app/data/tiandy-images.json` (Tiandy), `app/data/brand-images.json` (Hikvision, Dahua) |
+| Day-and-night timeline, property setups, process steps, FAQs | `app/data/content.ts` |
 | Colours, fonts, spacing | `app/assets/css/main.css` (tokens at the top) |
 | Hero camera feed scenes | `app/lib/feed.ts` |
 
 ### Product photos
 
-Each product shows Tiandy's official photo, loaded from Tiandy's image server. To serve the photos from your own
-hosting instead (recommended for production), run this once before building:
+Products show the maker's official photo where we have its address, loaded from the maker's image server. To serve the
+photos from your own hosting instead (recommended for production), run this once before building:
 
 ```bash
 npm run images
 ```
 
-It saves the photos to `public/images/products/` and the site uses those copies automatically. If a photo ever fails to
-load, a neutral illustration of that camera type (in `public/images/fallback/`) is shown instead.
+It saves the photos to `public/images/products/` and the site uses those copies automatically. Products without a
+photo, or whose photo fails to load, show a neutral illustration of that camera type (in `public/images/fallback/`).
+Most Hikvision and Dahua products have no photo address yet: add one to `app/data/brand-images.json` to show it.
 
-Make sure your dealer agreement allows you to use Tiandy's product photos and brand name.
+Make sure your dealer agreements allow you to use each brand's product photos and name.
 
-### Adding another Tiandy product
+### Adding a product
 
-1. Copy an entry in `app/data/products.ts` and give it a unique `slug`.
-2. Add the photo URL for that slug to `app/data/tiandy-images.json` (right-click the image on Tiandy's product page and
-   copy the image address).
+1. Copy an entry in the brand's product file and give it a unique `slug`.
+2. Add the photo URL for that slug to `app/data/brand-images.json` (or `tiandy-images.json` for Tiandy). Right-click the
+   image on the maker's product page and copy the image address.
 3. Pick a `fallback` illustration from `public/images/fallback/` and set `featured: true` to show it on the home page.
 4. Run `npm run images` again.
+
+### Adding a brand
+
+Add it to `brands` in `app/data/products.ts`, add its name to `BrandName`, create a `products-<brand>.ts` file like the
+others, and add its list to `products` at the bottom of `products.ts`. It then appears in the side menu automatically.
 
 ## Deploying
 
@@ -128,16 +140,13 @@ node .output/server/index.mjs
 ## Technical notes
 
 - Nuxt 4, Vue 3, TypeScript. No UI framework, so the bundle stays small.
-- One typeface, Inter, is self-hosted via `@fontsource-variable/inter` and exposed as the CSS variable `--font-inter-next` in `app/assets/css/main.css`; no requests go to Google.
+- One typeface, Plus Jakarta Sans, is self-hosted via `@fontsource-variable/plus-jakarta-sans` and exposed as `--font-display` and `--font-body` in `app/assets/css/main.css`; no requests go to Google.
+- Motion: the home hero plays one load sequence (corners close in, the tagline pulls into focus, the recording light comes on). Elsewhere, add `v-reveal` (or `v-reveal="120"` for a delay in ms) to bring an element into focus as it scrolls into view (`app/plugins/reveal.ts`), and the `lockon` class to show orange lock-on corners on hover, focus or `.is-locked`. Everything is static for visitors who prefer reduced motion, and content stays visible without JavaScript.
 - The hero feed is drawn on a `<canvas>`. It pauses when off-screen or when the tab is hidden, has a pause button, and starts paused for visitors who prefer reduced motion.
 - All controls are real buttons with keyboard support; the property selector follows the ARIA tabs pattern.
 - SEO: per-page titles and descriptions, Open Graph tags, and `LocalBusiness` / `Product` structured data.
 
-## Research sources used in the copy
+## Sources
 
-- Video surveillance market size and growth: Grand View Research and Fortune Business Insights (2026 reports)
-- Burglar deterrence: University of North Carolina at Charlotte study of 422 convicted burglars
-- CCTV in car parks: Welsh and Farrington, Campbell Collaboration systematic review
-- 2026 trends (edge AI, hybrid cloud, solar and 4G cameras): Pelco, LS Vision and Grand View Research
-
-Links are in `app/data/content.ts`. Market figures change every year, so review them annually.
+The site shows no outside source links. Each product keeps a `source` field in its data file recording where its
+specifications came from, for your reference only; check it against the maker's current datasheet before quoting.

@@ -14,15 +14,34 @@ function isActive(to: string) {
   return to === '/' ? route.path === '/' : route.path.startsWith(to)
 }
 
+/* Every page opens on a dark band (the home hero or a page intro marked data-hero).
+   The header starts dark over it and turns light once it has scrolled away. */
+const overHero = ref(true)
+
 function onScroll() {
   scrolled.value = window.scrollY > 8
+  const hero = document.querySelector('[data-hero]')
+  overHero.value = hero ? hero.getBoundingClientRect().bottom > 76 : false
 }
+
+const dark = computed(() => overHero.value && !open.value)
+
+// Measure again once a new page has replaced the old one (pages fade out, then in)
+useNuxtApp().hook('page:finish', () => {
+  if (import.meta.client) nextTick(onScroll)
+})
 
 function onKey(e: KeyboardEvent) {
   if (e.key === 'Escape') open.value = false
 }
 
-watch(() => route.fullPath, () => (open.value = false))
+watch(
+  () => route.fullPath,
+  () => {
+    open.value = false
+    nextTick(onScroll)
+  }
+)
 
 watch(open, (v) => {
   if (import.meta.client) document.documentElement.style.overflow = v ? 'hidden' : ''
@@ -41,10 +60,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="header" :class="{ 'header--scrolled': scrolled || open }">
+  <header class="header" :class="{ 'header--scrolled': (scrolled || open) && !dark, 'header--dark': dark }">
     <div class="container header__bar">
       <NuxtLink to="/" class="header__brand" aria-label="Nazrova home">
-        <NazrovaLogo variant="wordmark" />
+        <NazrovaLogo variant="wordmark" :inverse="dark" />
       </NuxtLink>
 
       <nav class="header__nav" aria-label="Main">
@@ -61,7 +80,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="header__cta">
-        <WaButton size="sm" />
+        <WaButton size="sm" :variant="dark ? 'light' : 'primary'" />
       </div>
 
       <button
@@ -115,8 +134,35 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: saturate(1.4) blur(10px);
 }
+.header::before {
+  transition: background-color 0.35s ease;
+}
 .header--scrolled {
   border-bottom-color: var(--line);
+}
+
+/* Dark state over the home hero */
+.header--dark {
+  border-bottom-color: var(--night);
+}
+.header--dark::before {
+  background: var(--night);
+}
+.header--dark .header__link {
+  color: var(--on-night-muted);
+}
+.header--dark .header__link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.header--dark .header__link.is-active {
+  color: #fff;
+}
+.header--dark .header__toggle {
+  color: #fff;
+}
+.header--dark :focus-visible {
+  outline-color: var(--mist);
 }
 
 .header__bar {
@@ -145,6 +191,9 @@ onBeforeUnmount(() => {
   text-decoration: none;
   color: var(--graphite);
   border-radius: var(--radius-sm);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 .header__link:hover {
   background: var(--fog);

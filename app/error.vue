@@ -13,7 +13,7 @@ function goHome() {
 
 <template>
   <NuxtLayout>
-    <section class="err">
+    <section class="err on-dark" data-hero>
       <div class="container">
         <p class="err__code">{{ error?.statusCode }}</p>
         <h1>{{ is404 ? 'This page is off camera.' : 'Something went wrong on our side.' }}</h1>
@@ -25,9 +25,9 @@ function goHome() {
           }}
         </p>
         <div class="err__actions">
-          <button type="button" class="btn btn--primary" @click="goHome">Go to the home page</button>
-          <NuxtLink to="/products" class="btn btn--outline">Browse cameras</NuxtLink>
-          <WaButton />
+          <button type="button" class="btn btn--light" @click="goHome">Go to the home page</button>
+          <NuxtLink to="/products" class="btn btn--outline">Browse products</NuxtLink>
+          <WaButton variant="light" />
         </div>
       </div>
     </section>
@@ -59,5 +59,21 @@ function goHome() {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2rem;
+}
+
+/* Dark like every page intro */
+.err {
+  background-color: var(--night);
+  background-image: radial-gradient(50% 70% at 80% 100%, var(--ir-glow), transparent 70%);
+  color: #fff;
+}
+.err h1 {
+  color: #fff;
+}
+.err__code {
+  color: var(--signal);
+}
+.err__lede {
+  color: var(--on-night-muted);
 }
 </style>
