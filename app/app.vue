@@ -13,7 +13,6 @@ useHead({
         url: site.url,
         telephone: site.phoneHref,
         email: site.email,
-        address: site.address,
         description: 'CCTV camera supply, installation and support for homes and businesses, with Hikvision, Dahua and Tiandy systems.'
       })
     }

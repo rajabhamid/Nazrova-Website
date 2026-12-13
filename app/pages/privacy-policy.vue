@@ -217,7 +217,6 @@ const sections = [
             <ul class="contact-list">
               <li>WhatsApp: <a :href="link('Hi Nazrova, I have a privacy question.')" target="_blank" rel="noopener">{{ site.phoneDisplay }}</a></li>
               <li>Email: <a :href="`mailto:${site.email}`">{{ site.email }}</a></li>
-              <li>Post: {{ site.address }}</li>
             </ul>
           </section>
         </article>

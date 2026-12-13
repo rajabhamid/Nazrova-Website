@@ -23,7 +23,7 @@ never for large areas or body text. Uppercase is for taglines and short labels o
 | `/products` | Hikvision, Dahua and Tiandy cameras and recorders, with a search bar and a side menu of brands and product types (filters are kept in the URL, e.g. `/products?brand=dahua&category=ptz`) |
 | `/products/[slug]` | Product detail page with specifications, features, box contents and related products |
 | `/about` | About Nazrova, promises, the brands we install, industry trends, process and team roles |
-| `/contact` | Enquiry form that opens WhatsApp with the message written, plus phone, email, address and hours |
+| `/contact` | Enquiry form that opens WhatsApp with the message written, plus phone, email and hours |
 | `/privacy-policy` | Privacy policy written for a CCTV installer |
 
 ## Put it on GitHub
@@ -60,13 +60,11 @@ npm run dev        # http://localhost:3000
 Open **`app/app.config.ts`** and replace the placeholder details. Every button and link on the site reads from here.
 
 ```ts
-whatsappNumber: '15550001234',   // international format, digits only, no + or spaces
-phoneDisplay: '+1 555 000 1234',
-phoneHref: '+15550001234',
+whatsappNumber: '923254877917',  // international format, digits only, no + or spaces
+phoneDisplay: '+92 325 4877917',
+phoneHref: '+923254877917',
 email: 'info@nazrova.com',
-address: '...',                  // shown on the contact page only
 hours: [...],                    // footer: false keeps a line off the footer
-mapEmbedUrl: '',                 // optional Google Maps embed URL; the map stays hidden until set
 social: { ... }                  // remove any you don't use
 ```
 

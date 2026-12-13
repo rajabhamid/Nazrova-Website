@@ -169,14 +169,6 @@ function submit() {
                 <p>For tenders, company quotations and documents.</p>
               </div>
             </li>
-            <li>
-              <span class="direct__icon"><UiIcon name="pin" :size="22" /></span>
-              <div>
-                <h3>Office</h3>
-                <p class="direct__strong">{{ site.address }}</p>
-                <p>Visits by appointment, so a technician is free to show you cameras working.</p>
-              </div>
-            </li>
           </ul>
 
           <div class="hours">
@@ -187,15 +179,6 @@ function submit() {
                 <dd>{{ h.time }}</dd>
               </div>
             </dl>
-          </div>
-
-          <div v-if="site.mapEmbedUrl" class="map">
-            <iframe
-              :src="site.mapEmbedUrl"
-              title="Nazrova office location"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            />
           </div>
         </aside>
       </div>
@@ -345,8 +328,7 @@ function submit() {
   font-size: 1rem;
   font-weight: 600;
 }
-.direct__list a,
-.direct__strong {
+.direct__list a {
   display: inline-block;
   margin-top: 0.15rem;
   font-weight: 600;
@@ -356,10 +338,6 @@ function submit() {
 .direct__list p {
   color: var(--steel);
   font-size: 0.9375rem;
-}
-.direct__list .direct__strong {
-  color: var(--ink);
-  font-size: 1.0625rem;
 }
 
 .hours {
@@ -387,18 +365,6 @@ function submit() {
   text-align: right;
 }
 
-.map {
-  margin-top: 2rem;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--fog);
-}
-.map iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
 @media (max-width: 960px) {
   .contact__grid {
     grid-template-columns: 1fr;
