@@ -367,7 +367,7 @@ function submit() {
 
 @media (max-width: 960px) {
   .contact__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 560px) {

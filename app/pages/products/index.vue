@@ -463,7 +463,7 @@ function clearFilters() {
 }
 
 .empty {
-  padding: 2.5rem;
+  padding: clamp(1.25rem, 0.5rem + 4vw, 2.5rem);
   border: 1px dashed #c9d4de;
   border-radius: 16px;
   background: #fff;
@@ -471,6 +471,7 @@ function clearFilters() {
 }
 .empty h3 {
   font-size: var(--fs-lg);
+  overflow-wrap: anywhere;
 }
 .empty p {
   margin-top: 0.6rem;
@@ -528,7 +529,7 @@ function clearFilters() {
    brand chips, with the chosen brand's product types underneath */
 @media (max-width: 960px) {
   .catalog__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .side__inner {
     position: static;
@@ -582,13 +583,24 @@ function clearFilters() {
     font-size: 0.875rem;
   }
   .guide__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* a long search term in the count line wraps instead of widening the page */
+  .results__count {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 @media (max-width: 560px) {
   .guide__row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
+  }
+  /* empty-search buttons go full width and may wrap on small phones */
+  .empty__actions > * {
+    flex: 1 1 100%;
+    white-space: normal;
+    text-align: center;
   }
 }
 </style>

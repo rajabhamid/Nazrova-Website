@@ -374,18 +374,58 @@ useHead({
   gap: 1.25rem;
 }
 
+/* Long model codes and button labels may wrap instead of pushing the column wider */
+.detail__info h1,
+.detail__model {
+  overflow-wrap: break-word;
+}
+.detail__buy .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Tablets and phones in landscape: photo and details side by side, both columns equal */
 @media (max-width: 960px) {
-  .detail__grid,
+  .detail__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
   .specs__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .related__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Phones in portrait: one column, photo on top */
+@media (max-width: 719px) {
+  .detail__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 560px) {
   .related__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Small phones: slimmer panel padding so the button keeps a comfortable width */
+@media (max-width: 400px) {
+  .detail__buy {
+    padding: 1.1rem;
+  }
+  .detail__buy .btn {
+    padding-inline: 0.9rem;
+  }
+  .specs th {
+    width: 42%;
+  }
+}
+/* Touch screens: a bigger tap area on the breadcrumb links without moving the layout */
+@media (pointer: coarse) {
+  .crumbs a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    margin-block: -0.6rem;
   }
 }
 

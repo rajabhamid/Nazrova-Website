@@ -54,6 +54,9 @@ function go(n: number) {
       </li>
     </ol>
 
+    <!-- Small phones show "Page 2 of 6" between the arrows instead of every number -->
+    <p class="pager__status" aria-hidden="true">Page {{ page }} of {{ pages }}</p>
+
     <button type="button" class="pager__step pager__step--next" :disabled="page >= pages" @click="go(page + 1)">
       <span>Next</span>
       <UiIcon name="back" :size="18" />
@@ -150,6 +153,38 @@ function go(n: number) {
   .pager__num {
     min-width: 40px;
     padding-inline: 0.5rem;
+  }
+}
+
+.pager__status {
+  display: none;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Small phones: the full row of numbers is wider than the screen, so show the
+   current page between Previous and Next. Screen readers still get the numbered list. */
+@media (max-width: 440px) {
+  .pager {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .pager__list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .pager__status {
+    display: block;
+  }
+  .pager__step {
+    min-width: 48px;
   }
 }
 </style>

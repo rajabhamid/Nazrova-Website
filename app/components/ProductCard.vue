@@ -93,6 +93,8 @@ const parts = computed(() => {
     display: grid;
     grid-row: span 5;
     grid-template-rows: subgrid;
+    /* the card's contents never make it wider than its slot in the grid */
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
   }
 }
@@ -295,6 +297,16 @@ const parts = computed(() => {
 @media (max-width: 560px) {
   .card__photo {
     aspect-ratio: 16 / 10;
+  }
+}
+/* Very narrow phones (e.g. a folded Galaxy Fold): the two buttons stack, full width */
+@media (max-width: 330px) {
+  .card > :not(.card__media) {
+    margin-inline: 1rem;
+  }
+  .card__foot {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 </style>
