@@ -92,15 +92,21 @@ kept in the address, so you can link straight to them, e.g. `/products?brand=hik
 
 ### Product photos
 
-Products show the maker's official photo where we have its address, loaded from the maker's image server. To serve the
-photos from your own hosting instead (recommended for production), run this once before building:
+Products show the maker's official photo, or a distributor's photo where the maker has none online. Every time the
+site is published, the GitHub Pages workflow runs:
 
 ```bash
 npm run images
 ```
 
-It saves the photos to `public/images/products/` and the site uses those copies automatically. Products without a
-photo, or whose photo fails to load, show a neutral illustration of that camera type (in `public/images/fallback/`).
+It downloads each photo (or takes your own photo from `app/data/product-images.json`), trims the empty space around
+the product and centres it at the same size on a square white canvas, so every product card looks the same. The tidied
+copies go to `public/images/products/auto/` and the site serves them from your own domain. Your own photos are never
+changed. You can run the command locally too, to preview the result before publishing.
+
+On the product cards the photos blend into the grey panel, so a white photo background never shows as a white box.
+If a photo cannot be downloaded, the site uses the online image instead; products without a photo, or whose photo
+fails to load, show a neutral illustration of that camera type (in `public/images/fallback/`).
 Most Hikvision and Dahua products have no photo address yet: add one to `app/data/brand-images.json` to show it.
 
 Make sure your dealer agreements allow you to use each brand's product photos and name.
