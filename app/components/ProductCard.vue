@@ -105,7 +105,9 @@ const parts = computed(() => {
   display: block;
   margin: 8px;
   border-radius: 14px;
-  background: #eef2f5;
+  /* product photos blend into this colour (see ProductFrame and ProductImage) */
+  --photo-bg: #eef2f5;
+  background: var(--photo-bg);
   overflow: hidden;
   text-decoration: none;
 }
