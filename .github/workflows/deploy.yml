@@ -31,6 +31,11 @@ jobs:
 
       - run: npm ci
 
+      # Download the product photos, trim and centre them, and serve them from this site.
+      # If a photo cannot be downloaded, the site keeps using the online image.
+      - run: npm run images
+        continue-on-error: true
+
       # base_path is '/Nazrova-Website' on the github.io address and empty on a custom domain
       - run: npx nuxt build --preset github_pages
         env:

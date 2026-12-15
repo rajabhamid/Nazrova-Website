@@ -42,6 +42,9 @@ const tag = computed(() => props.product.model.split(' ')[0])
 .frame__img {
   width: 100%;
   height: 100%;
+  /* The photo blends with this colour (see ProductImage). It is set here as well as on the panel
+     because the hover zoom gives this layer its own stacking context. */
+  background: var(--photo-bg, #fff);
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 

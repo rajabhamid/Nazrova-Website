@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /**
  * Shows a product photo with graceful fallbacks:
- * 1. local copy (after `npm run images`), 2. the maker's online photo, 3. neutral illustration.
+ * 1. tidied, centred copy made by `npm run images`, 2. your own photo, 3. the maker's online photo,
+ * 4. neutral illustration.
  */
 import type { Product } from '~/data/products'
+import autoImages from '~/data/product-images-auto.json'
 import localImages from '~/data/product-images.json'
 
 const props = withDefaults(defineProps<{ product: Product; alt?: string; eager?: boolean }>(), {
@@ -17,9 +19,12 @@ const withBase = (path: string) => (path.startsWith('/') && !path.startsWith('//
 
 const sources = computed(() =>
   (
-    [(localImages as Record<string, string>)[props.product.slug], props.product.imageRemote, props.product.fallback].filter(
-      Boolean
-    ) as string[]
+    [
+      (autoImages as Record<string, string>)[props.product.slug],
+      (localImages as Record<string, string>)[props.product.slug],
+      props.product.imageRemote,
+      props.product.fallback
+    ].filter(Boolean) as string[]
   ).map(withBase)
 )
 
@@ -59,10 +64,14 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
   padding: 6%;
+  /* A photo's white background takes on the colour of the panel behind it, so no white box shows */
+  mix-blend-mode: multiply;
 }
 .pimg--fallback {
   object-fit: cover;
   padding: 0;
+  mix-blend-mode: normal;
 }
 </style>
