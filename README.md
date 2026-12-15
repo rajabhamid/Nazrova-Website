@@ -72,7 +72,7 @@ Also update `url` (your domain) and review `app/pages/privacy-policy.vue`. The p
 
 ## Product catalogue (Hikvision, Dahua and Tiandy)
 
-The catalogue lists real models from three brands: 8 Hikvision, 5 Dahua and 55 Tiandy cameras and recorders, across six
+The catalogue lists real models from three brands: 8 Hikvision, 5 Dahua and 67 Tiandy cameras and recorders, across six
 product types. Specifications come from each maker's published product pages and datasheets; each product keeps its
 `source` link in the data file for your reference, and the site itself does not show it. Makers revise models and sell
 regional variants, so check the current datasheet before quoting.
@@ -126,7 +126,7 @@ others, and add its list to `products` at the bottom of `products.ts`. It then a
 npm run generate
 ```
 
-Upload the contents of `.output/public/`. All 44 pages are pre-rendered, so no server is needed.
+Upload the contents of `.output/public/`. All 85 pages are pre-rendered, so no server is needed.
 
 **Node server:**
 
