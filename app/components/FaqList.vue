@@ -1,5 +1,17 @@
 <script setup lang="ts">
 import { faqs } from '~/data/content'
+
+/**
+ * Only one answer is open at a time. The shared `name` attribute does this natively in current
+ * browsers; this handler does the same in browsers that do not support it yet.
+ */
+function closeOthers(event: Event) {
+  const opened = event.target as HTMLDetailsElement
+  if (!opened.open) return
+  opened.parentElement?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((item) => {
+    if (item !== opened) item.open = false
+  })
+}
 </script>
 
 <template>
@@ -13,7 +25,7 @@ import { faqs } from '~/data/content'
         <WaButton class="faq__cta" variant="outline" message="Hi Nazrova, I have a question about CCTV." label="Ask a question" />
       </div>
       <div v-reveal="150" class="faq__list">
-        <details v-for="f in faqs" :key="f.q" class="faq__item">
+        <details v-for="f in faqs" :key="f.q" class="faq__item" name="faq" @toggle="closeOthers">
           <summary>
             <span>{{ f.q }}</span>
             <UiIcon name="chevron" :size="22" />
