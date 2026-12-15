@@ -175,7 +175,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-c330n-1anb-28',
     brand: 'Tiandy',
-    model: 'TC-C330N 1ANB-2.8MM',
+    model: 'TC-C330N 1ANB',
     series: 'AK series',
     name: 'Tiandy TC-C330N 3MP Color Maker Turret',
     category: 'dome',
@@ -206,7 +206,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-c330n-1cnb-28',
     brand: 'Tiandy',
-    model: 'TC-C330N 1CNB-2.8MM',
+    model: 'TC-C330N 1CNB',
     series: 'AK series',
     name: 'Tiandy TC-C330N 3MP IR Turret',
     category: 'dome',
@@ -395,7 +395,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-c35xs-i3w-2-8mm',
     brand: 'Tiandy',
-    model: 'TC-C35XS I3W/E/Y/S/2.8mm/V5.0',
+    model: 'TC-C35XS I3W/E/Y/2.8mm/V5.0',
     series: 'Lite series',
     name: 'Tiandy TC-C35XS 5MP Starlight Turret',
     category: 'dome',
@@ -547,7 +547,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-c321n-2mp-color-maker-bullet-4mm',
     brand: 'Tiandy',
-    model: 'TC-C321N AK/I3W/E/Y/4mm',
+    model: 'TC-C321N AK/I3W/E/Y/4mm/V2.0',
     series: 'AK series',
     name: 'Tiandy TC-C321N 2MP Color Maker Bullet (4 mm)',
     category: 'bullet',
@@ -679,7 +679,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-c331n-1anb-28',
     brand: 'Tiandy',
-    model: 'TC-C331N 1ANB-2.8MM',
+    model: 'TC-C331N 1ANB',
     series: 'AK series',
     name: 'Tiandy TC-C331N 3MP Color Maker Bullet',
     category: 'bullet',
@@ -710,7 +710,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-c331n-1cnb-28',
     brand: 'Tiandy',
-    model: 'TC-C331N 1CNB-2.8MM',
+    model: 'TC-C331N 1CNB',
     series: 'AK series',
     name: 'Tiandy TC-C331N 3MP IR Bullet',
     category: 'bullet',
@@ -1373,7 +1373,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-h366v-6mp-25x-panoramic-aew-ptz',
     brand: 'Tiandy',
-    model: 'TC-H366V 425DA',
+    model: 'TC-H366V 4MP/25X/IW/E/A/2.8mm',
     series: 'Pro PTZ',
     name: 'Tiandy TC-H366V 6MP 25× Polar Day Panoramic AEW PTZ',
     category: 'ptz',
@@ -1405,7 +1405,7 @@ const tiandyProducts: Product[] = [
     features: ['Panorama and zoom in one camera', 'Auto Early Warning (AEW)', 'Auto-tracking with face capture', 'Built-in loudspeaker for warnings'],
     bestFor: ['Car parks', 'Open areas', 'Depots'],
     placement: 'Outdoor',
-    source: 'https://en.tiandy.com/pro-2023800/68786462.html',
+    source: 'https://rovision.ro/wp-content/uploads/2025/02/Fisa_tehnica_pentru_TC-H366V-4MP25XIWEA.pdf',
     featured: true
   },
   {
@@ -1698,36 +1698,43 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-h363u-6mp-4g-solar-pt',
     brand: 'Tiandy',
-    model: 'TC-H363U 8DA-4',
+    model: 'TC-H363U W/4G/U/SE/4mm/V4.1',
     series: 'Sunflower solar and battery',
     name: 'Tiandy TC-H363U 6MP 4G Solar Pan-Tilt Camera',
     category: 'solar',
     imageRemote: img('tc-h363u-6mp-4g-solar-pt'),
     fallback: '/images/fallback/solar-pt.svg',
-    summary: 'Two lenses, one fixed and one that pans and tracks, for sites with no power or internet.',
+    summary: 'Two lenses, one fixed and one that pans and tracks, with a solar panel included for sites with no power.',
     description: [
-      'Part of Tiandy’s Sunflower range of solar and battery-integrated cameras, built for farms, plots and construction sites. It connects over a 4G mobile network, so there is no need for cables or Wi-Fi.',
-      'It has two 3MP lenses: one keeps a fixed wide view while the second pans and tilts to follow a person or vehicle automatically. Infrared and white light give night vision, and red and blue flashing lights plus a loudspeaker act as a deterrent.'
+      'Part of Tiandy’s Sunflower range of solar and battery-integrated cameras, built for farms, plots and construction sites. It connects over a 4G mobile network and runs from a 10400 mAh battery charged by the included solar panel, so there is no need for cables or Wi-Fi.',
+      'It has two 3MP lenses: one keeps a fixed wide view while the second pans 345° and tilts from −15° to 90°. White light up to 20 metres gives colour at night, and red and blue flashing lights plus a loudspeaker act as a deterrent.'
     ],
-    keySpecs: ['Dual lens, 2 × 3MP', '4G, pan-tilt auto-tracking', 'IP65, red and blue alarm lights'],
+    keySpecs: ['Dual lens, 2 × 3MP', '4G, 10400 mAh battery, solar panel included', 'IP65, red and blue alarm lights'],
     specs: [
       { label: 'Image sensors', value: '2 × 1/2.9" CMOS (panorama and detail)' },
-      { label: 'Resolution', value: '2 × 3MP, 2304 × 1296 at 20 fps' },
+      { label: 'Resolution', value: '2 × 3MP, 2304 × 1296 at 15 fps' },
       { label: 'Lens', value: '4 mm fixed, F1.0, on both lenses' },
-      { label: 'Movement', value: 'Detail lens 0–345° pan, 0–90° tilt; 64 presets' },
-      { label: 'Night vision', value: 'IR up to 30 m; white light up to 20 m' },
-      { label: 'Low light', value: 'Colour 0.0004 lux at F1.0' },
+      { label: 'Field of view', value: '81.8° horizontal' },
+      { label: 'Detection range (DORI)', value: 'Detect 57.14 m; observe 22.68 m; recognise 11.43 m; identify 5.71 m' },
+      { label: 'Movement', value: 'Detail lens: pan 0–345°, tilt −15° to 90°; 255 presets' },
+      { label: 'Night vision', value: 'Smart IR; 4 white LEDs per lens, up to 20 m' },
+      { label: 'Low light', value: 'Colour 0.002 lux; 0 lux with IR' },
       { label: 'Deterrence', value: 'Red and blue alarm flash, loudspeaker' },
-      { label: 'Smart alarm', value: 'Human and vehicle detection, auto-tracking' },
+      { label: 'Compression', value: 'S+265, H.265, H.264' },
+      { label: 'Mobile network', value: '4G, nano SIM' },
+      { label: 'Battery', value: '10400 mAh' },
+      { label: 'Solar panel', value: 'Included, ETFE, 7.6 W or more' },
+      { label: 'Audio', value: 'Built-in microphone and speaker' },
       { label: 'On-board storage', value: 'microSD up to 256 GB' },
+      { label: 'Power', value: '5 V DC, 2 A' },
       { label: 'Protection', value: 'IP65' },
-      { label: 'Operating temperature', value: '−20 °C to 50 °C' },
-      { label: 'Weight', value: '0.9 kg without solar panel' }
+      { label: 'Operating temperature', value: '−10 °C to 50 °C' },
+      { label: 'Size', value: '183 × 105 × 102 mm' }
     ],
-    features: ['4G connection, no internet line needed', 'Fixed wide view plus tracking lens', 'Red and blue warning lights and alarm sound', 'Two-way audio', 'Works with the EasyLive Plus app'],
+    features: ['4G connection, no internet line needed', 'Solar panel included', 'Fixed wide view plus tracking lens', 'Red and blue warning lights and alarm sound', 'Two-way audio'],
     bestFor: ['Farms', 'Construction sites', 'Empty plots'],
     placement: 'Outdoor',
-    source: 'https://en.tiandy.com/sunflower-solar-battery-integrated-camera/68386678.html'
+    source: 'https://rovision.ro/wp-content/uploads/2026/01/Fisa_tehnica_pentru_TC-H363U-W4GUSE4V4.0.pdf'
   },
   {
     slug: 'tc-h333k-8da-4',
@@ -1877,7 +1884,7 @@ const tiandyProducts: Product[] = [
   {
     slug: 'tc-r3108-8ch-poe-nvr',
     brand: 'Tiandy',
-    model: 'TC-R3108 I/B/P8/C',
+    model: 'TC-R3108 I/B/P8/C/Eu/L/S/V2.0',
     series: 'AK NVR',
     name: 'Tiandy TC-R3108 8-Channel PoE NVR',
     category: 'recorder',
