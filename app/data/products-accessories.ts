@@ -242,6 +242,7 @@ export const accessoryProducts: Product[] = [
     ],
     bestFor: ['Homes', 'Offices', 'Commercial installations'],
     placement: 'Indoor and outdoor',
+    // Photo: WCCTV (wcctv.co.za), CB10-1 RG59 Power White 100m. Get their permission or use your own photo before going live.
     source: 'Supplier listing provided by Nazrova, December 2026'
   },
   skyhawk(2, 'ST2000VX017', 8),
