@@ -10,7 +10,10 @@ import { getCategory } from '~/data/products'
 const props = defineProps<{ product: Product }>()
 const { productMessage } = useWhatsApp()
 
-const category = computed(() => getCategory(props.product.category)?.label)
+const category = computed(() => {
+  const c = getCategory(props.product.category)
+  return c?.tag ?? c?.label
+})
 const to = computed(() => `/products/${props.product.slug}`)
 
 // "Hikvision DS-2CD1343G2-LIU 4MP Smart Hybrid Light Turret" becomes

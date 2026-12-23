@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { products, brands, categories, accessories, activeCategories, type CategoryId, type Product } from '~/data/products'
+import { products, brands, categories, accessories, activeCategories, isAccessory, getCategory, type CategoryId, type Product } from '~/data/products'
 
 useSeoMeta({
   title: 'Hikvision, Dahua and Tiandy cameras and recorders',
@@ -49,8 +49,11 @@ watch([brand, category, query, page], ([b, c, q, n]) => {
   })
 })
 
+/** Brand totals cover cameras and recorders; accessories are counted in their own sections */
 function count(b: BrandFilter, c: CategoryId | 'all') {
-  return products.filter((p) => (b === 'all' || brandOf(p) === b) && (c === 'all' || p.category === c)).length
+  return products.filter(
+    (p) => (b === 'all' || brandOf(p) === b) && (c === 'all' ? !isAccessory(p) : p.category === c)
+  ).length
 }
 
 /** Product types that a brand actually has, in the usual order */
@@ -59,21 +62,27 @@ function typesFor(b: BrandFilter) {
 }
 
 const brandNav = computed(() => [
-  { id: 'all', name: 'All brands', count: products.length },
+  { id: 'all', name: 'All brands', count: count('all', 'all') },
   ...brands.map((b) => ({ id: b.id, name: b.name, count: count(b.id, 'all') }))
 ])
 
 const filtered = computed(() => {
   const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  return products.filter((p) => {
+  const matches = products.filter((p) => {
     if (brand.value !== 'all' && brandOf(p) !== brand.value) return false
     if (category.value !== 'all' && p.category !== category.value) return false
-    if (!words.length) return true
-    const hay = [p.brand, p.model, p.series, p.name, p.summary, ...p.keySpecs, ...p.bestFor, ...p.features]
+    // accessories show in their own sections, and in any search
+    if (!words.length) return category.value !== 'all' || !isAccessory(p)
+    const hay = [getCategory(p.category)?.label, p.brand, p.model, p.series, p.name, p.summary, ...p.keySpecs, ...p.bestFor, ...p.features]
       .join(' ')
       .toLowerCase()
     return words.every((w) => hay.includes(w))
   })
+  if (!words.length) return matches
+  // products whose name or type contains the exact search come first
+  const phrase = words.join(' ')
+  const exact = (p: Product) => `${p.name} ${getCategory(p.category)?.label}`.toLowerCase().includes(phrase)
+  return [...matches.filter(exact), ...matches.filter((p) => !exact(p))]
 })
 
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))

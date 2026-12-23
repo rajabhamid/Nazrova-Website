@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { products, accessories, getProduct, getCategory, getBrand } from '~/data/products'
+import { products, isAccessory, getProduct, getCategory, getBrand } from '~/data/products'
 
 const route = useRoute()
 const product = computed(() => getProduct(String(route.params.slug)))
@@ -11,12 +11,13 @@ if (!product.value) {
 const p = product.value!
 const category = getCategory(p.category)
 const brand = getBrand(p.brand)
-const kind = accessories.some((a) => a.id === p.category) ? 'product' : p.category === 'recorder' ? 'recorder' : 'camera'
+const accessory = isAccessory(p)
+const kind = accessory ? 'product' : p.category === 'recorder' ? 'recorder' : 'camera'
 const { productMessage } = useWhatsApp()
 
 // Same type from the same brand first, then the same type from other brands
 const related = computed(() => {
-  const others = products.filter((x) => x.slug !== p.slug)
+  const others = products.filter((x) => x.slug !== p.slug && isAccessory(x) === accessory)
   const sameBrand = others.filter((x) => x.category === p.category && x.brand === p.brand)
   const otherBrands = others.filter((x) => x.category === p.category && x.brand !== p.brand)
   const similar = others.filter((x) => x.category !== p.category && x.bestFor.some((b) => p.bestFor.includes(b)))
@@ -61,9 +62,11 @@ useHead({
           <span aria-hidden="true">/</span>
           <NuxtLink to="/products">Products</NuxtLink>
           <span aria-hidden="true">/</span>
-          <NuxtLink :to="{ path: '/products', query: { brand: brand?.id } }">{{ p.brand }}</NuxtLink>
-          <span aria-hidden="true">/</span>
-          <NuxtLink :to="{ path: '/products', query: { brand: brand?.id, category: p.category } }">{{ category?.label }}</NuxtLink>
+          <template v-if="!accessory">
+            <NuxtLink :to="{ path: '/products', query: { brand: brand?.id } }">{{ p.brand }}</NuxtLink>
+            <span aria-hidden="true">/</span>
+          </template>
+          <NuxtLink :to="{ path: '/products', query: { ...(accessory ? {} : { brand: brand?.id }), category: p.category } }">{{ category?.label }}</NuxtLink>
         </nav>
 
         <div class="detail__grid">
@@ -82,10 +85,10 @@ useHead({
             </ul>
 
             <div class="detail__buy">
-              <p class="detail__price">Price on request, including installation</p>
+              <p class="detail__price">{{ accessory ? 'Price on request' : 'Price on request, including installation' }}</p>
               <WaButton :message="productMessage(p.name)" label="Contact us on WhatsApp" block />
               <p class="detail__note">
-                We reply with price, stock and the earliest installation date. No obligation.
+                {{ accessory ? 'We reply with price and stock.' : 'We reply with price, stock and the earliest installation date.' }} No obligation.
               </p>
             </div>
 
@@ -132,8 +135,9 @@ useHead({
             </table>
           </div>
           <p class="specs__note">
-            Specifications from {{ p.brand }}’s published product information. {{ p.brand }} offers lens, housing and
-            regional variants of many models, so we confirm the exact version in your quotation.
+            Specifications from {{ p.brand }}’s published product information.
+            {{ accessory ? 'Versions can vary by region' : `${p.brand} offers lens, housing and regional variants of many models` }},
+            so we confirm the exact version in your quotation.
           </p>
         </div>
       </div>

@@ -12,12 +12,14 @@
 import tiandyImages from './tiandy-images.json'
 import { hikvisionProducts } from './products-hikvision'
 import { dahuaProducts } from './products-dahua'
+import { accessoryProducts } from './products-accessories'
 
 export type AccessoryId = 'cat-6-wire' | 'rj-wire' | 'hard-drive' | 'power'
 
 export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder' | AccessoryId
 
-export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy'
+/** Seagate and WD make accessories only, so they are not in `brands` (the camera brands) */
+export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy' | 'Seagate' | 'WD'
 
 export interface Brand {
   /** used in links, e.g. /products?brand=hikvision */
@@ -47,6 +49,8 @@ export const brands: Brand[] = [
 export interface Category {
   id: CategoryId
   label: string
+  /** Shorter label for the tag on product cards, if the full one is long */
+  tag?: string
   description: string
 }
 
@@ -113,6 +117,7 @@ export const accessories: Accessory[] = [
   {
     id: 'power',
     label: 'Power Adapters & Supplies',
+    tag: 'Power',
     description: 'Power for cameras and recorders, matched to the voltage and current each device needs.',
     message: "Hi Nazrova, I'm interested in power adapters and supplies. Could you share the options, price and availability?"
   }
@@ -2300,11 +2305,15 @@ const tiandyProducts: Product[] = [
   }
 ]
 
-/** Every product, grouped by brand in the order of `brands` */
-export const products: Product[] = [...hikvisionProducts, ...dahuaProducts, ...tiandyProducts]
+/** Every product: cameras and recorders by brand in the order of `brands`, then accessories */
+export const products: Product[] = [...hikvisionProducts, ...dahuaProducts, ...tiandyProducts, ...accessoryProducts]
 
 /** Camera and recorder types that currently have at least one product (empty ones are hidden on the site) */
 export const activeCategories = categories.filter((c) => products.some((p) => p.category === c.id))
+
+export function isAccessory(p: Product) {
+  return accessories.some((a) => a.id === p.category)
+}
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug)

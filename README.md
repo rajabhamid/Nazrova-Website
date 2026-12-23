@@ -85,6 +85,7 @@ kept in the address, so you can link straight to them, e.g. `/products?brand=hik
 | Brands and their descriptions, categories, Tiandy products | `app/data/products.ts` |
 | Hikvision products | `app/data/products-hikvision.ts` |
 | Dahua products | `app/data/products-dahua.ts` |
+| Accessories: cable, RJ45 leads, hard drives, power | `app/data/products-accessories.ts` |
 | Product photo links | `app/data/tiandy-images.json` (Tiandy), `app/data/brand-images.json` (Hikvision, Dahua) |
 | Day-and-night timeline, property setups, process steps, FAQs | `app/data/content.ts` |
 | Colours, fonts, spacing | `app/assets/css/main.css` (tokens at the top) |
@@ -139,7 +140,7 @@ others, and add its list to `products` at the bottom of `products.ts`. It then a
 npm run generate
 ```
 
-Upload the contents of `.output/public/`. All 85 pages are pre-rendered, so no server is needed.
+Upload the contents of `.output/public/`. All 101 pages are pre-rendered, so no server is needed.
 
 **Node server:**
 
