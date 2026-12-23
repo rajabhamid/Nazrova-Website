@@ -254,6 +254,40 @@ export const accessoryProducts: Product[] = [
   wdPurple(6, 'WD64PURZ', 16),
   wdPurple(8, 'WD85PURZ', 16),
   {
+    slug: 'power-supply-12v-5a',
+    model: '12V 5A, 60 W',
+    series: 'Power supply',
+    name: 'CCTV Power Supply 12V 5A',
+    category: 'power',
+    imageRemote: img('power-supply-12v-5a'),
+    fallback: '/images/fallback/power-adapter.svg',
+    summary: 'A 60 W adapter that runs 4 to 8 CCTV cameras, or a DVR or NVR, on stable 12 V power.',
+    description: [
+      'A desktop switching (SMPS) adapter that delivers 60 W of regulated 12 V DC power. Filtered, stable voltage helps prevent night-vision flicker and random restarts.',
+      'Cameras draw more current at night, when their infrared lights come on, and a small adapter shared by several cameras can be overloaded. A 5 A supply leaves more headroom. How many cameras it can run depends on what each one draws, so send us your models and we will check.'
+    ],
+    keySpecs: ['12 V DC, 5 A (60 W)', 'Runs 4 to 8 cameras', '5.5 × 2.1 mm DC plug'],
+    specs: [
+      { label: 'Input', value: 'AC 100–240 V, 50/60 Hz' },
+      { label: 'Output', value: 'DC 12 V, 5 A (60 W)' },
+      { label: 'DC plug', value: '5.5 × 2.1 mm, centre positive' },
+      { label: 'Type', value: 'Desktop SMPS adapter with power lead' },
+      { label: 'Cameras', value: '4 to 8, depending on the current each one draws' },
+      { label: 'Works with', value: 'CCTV cameras, DVR, NVR, LED strips, routers' },
+      { label: 'Condition', value: 'Imported lot stock, fully tested' }
+    ],
+    features: [
+      'Stable, filtered voltage',
+      'More headroom than a 2 A adapter',
+      'Common 5.5 × 2.1 mm plug fits most CCTV cameras, DVRs and NVRs',
+      'Tested before dispatch'
+    ],
+    bestFor: ['4 to 8 camera systems', 'DVRs and NVRs', 'LED strips and routers'],
+    placement: 'Indoor',
+    // Photo: Shenzhen City Jinrui Energy Technology (made-in-china.com). Get their permission or use your own photo before going live.
+    source: 'Supplier listing provided by Nazrova, December 2026'
+  },
+  {
     slug: 'dahua-pfm320d-12v-2a-power-adapter',
     brand: 'Dahua',
     model: 'PFM320D series',
