@@ -319,5 +319,38 @@ export const accessoryProducts: Product[] = [
     placement: 'Indoor',
     // Photo supplied by Nazrova; its label reads 12V 2A. Replace it with a photo of the 1A unit before going live.
     source: 'Supplier listing provided by Nazrova, December 2026'
+  },
+  {
+    slug: 'camera-stand-2-feet',
+    model: '2 feet, wall mount',
+    series: 'Camera stand',
+    name: 'CCTV Camera Wall Mount Stand, 2 Feet',
+    category: 'mounts',
+    imageRemote: img('camera-stand-2-feet'),
+    fallback: '/images/fallback/camera-stand.svg',
+    summary: 'A heavy-duty 2-feet metal pole with a plastic base that raises a camera for a wider view.',
+    description: [
+      'A 2-feet metal pole on a firm plastic base, for places where a camera fixed flat to the wall would not see enough. The extra reach widens the view and gives you more choice of position.',
+      'The base has ready-made screw holes, so it is quick to fix. The rust-resistant finish stands up to rain, sun and humidity, for corridors, garage entrances, boundary walls and parking areas.'
+    ],
+    keySpecs: ['2-feet metal pole', 'Plastic base with screw holes', 'Rust-resistant, indoor or outdoor'],
+    specs: [
+      { label: 'Length', value: '2 feet' },
+      { label: 'Pole', value: 'Heavy-duty metal' },
+      { label: 'Base', value: 'Plastic, with screw holes' },
+      { label: 'Finish', value: 'Rust and weather resistant' },
+      { label: 'Fits', value: 'Most standard bullet and dome cameras' },
+      { label: 'Use', value: 'Indoor and outdoor' }
+    ],
+    features: [
+      'Raises the camera for better coverage',
+      'Ready-made screw holes for easy fixing',
+      'Withstands rain, sun and humidity',
+      'Small base keeps the installation neat'
+    ],
+    bestFor: ['Homes', 'Shops', 'Parking areas', 'Warehouses'],
+    placement: 'Indoor and outdoor',
+    // Photo: MultyByte (multybyte.com), a similar telescopic stand. Get their permission or use your own photo before going live.
+    source: 'Supplier listing provided by Nazrova, December 2026'
   }
 ]

@@ -14,7 +14,7 @@ import { hikvisionProducts } from './products-hikvision'
 import { dahuaProducts } from './products-dahua'
 import { accessoryProducts } from './products-accessories'
 
-export type AccessoryId = 'cat-6-wire' | 'rg-wire' | 'hard-drive' | 'power'
+export type AccessoryId = 'cat-6-wire' | 'rg-wire' | 'hard-drive' | 'power' | 'mounts'
 
 export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder' | AccessoryId
 
@@ -121,6 +121,13 @@ export const accessories: Accessory[] = [
     tag: 'Power',
     description: 'Power for cameras and recorders, matched to the voltage and current each device needs.',
     message: "Hi Nazrova, I'm interested in power adapters and supplies. Could you share the options, price and availability?"
+  },
+  {
+    id: 'mounts',
+    label: 'Camera Mounts & Stands',
+    tag: 'Mounts',
+    description: 'Poles, brackets and stands that hold a camera at the right height and angle, indoors or outdoors.',
+    message: "Hi Nazrova, I'm interested in camera mounts and stands. Could you share the options, price and availability?"
   }
 ]
 
