@@ -14,7 +14,7 @@ import { hikvisionProducts } from './products-hikvision'
 import { dahuaProducts } from './products-dahua'
 import { accessoryProducts } from './products-accessories'
 
-export type AccessoryId = 'cat-6-wire' | 'rj-wire' | 'hard-drive' | 'power'
+export type AccessoryId = 'cat-6-wire' | 'rg-wire' | 'hard-drive' | 'power'
 
 export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder' | AccessoryId
 
@@ -56,7 +56,8 @@ export interface Category {
 
 export interface Product {
   slug: string
-  brand: BrandName
+  /** Leave out for unbranded items such as cable rolls */
+  brand?: BrandName
   model: string
   series: string
   name: string
@@ -99,14 +100,14 @@ export const accessories: Accessory[] = [
   {
     id: 'cat-6-wire',
     label: 'Cat 6 Wire',
-    description: 'Network cable that carries video and PoE power from the recorder or switch to each camera.',
+    description: 'Network cable and ready-made RJ45 leads that carry video and PoE power between cameras, switches and recorders.',
     message: "Hi Nazrova, I'm interested in Cat 6 wire. Could you share the options, price and availability?"
   },
   {
-    id: 'rj-wire',
-    label: 'RJ Wire',
-    description: 'Network leads with RJ45 plugs for connecting cameras, recorders, switches and routers.',
-    message: "Hi Nazrova, I'm interested in RJ wire. Could you share the options, price and availability?"
+    id: 'rg-wire',
+    label: 'RG Wire',
+    description: 'RG59 coaxial cable that carries video and power between analog cameras and the recorder.',
+    message: "Hi Nazrova, I'm interested in RG wire. Could you share the options, price and availability?"
   },
   {
     id: 'hard-drive',
@@ -2323,6 +2324,6 @@ export function getCategory(id: CategoryId) {
   return [...categories, ...accessories].find((c) => c.id === id)
 }
 
-export function getBrand(name: BrandName) {
+export function getBrand(name?: BrandName) {
   return brands.find((b) => b.name === name)
 }

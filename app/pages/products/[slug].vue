@@ -42,7 +42,7 @@ useHead({
         description: p.summary,
         image: p.imageRemote,
         model: p.model,
-        brand: { '@type': 'Brand', name: p.brand },
+        brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined,
         category: category?.label
       })
     }
@@ -135,7 +135,7 @@ useHead({
             </table>
           </div>
           <p class="specs__note">
-            Specifications from {{ p.brand }}’s published product information.
+            {{ p.brand ? `Specifications from ${p.brand}’s published product information.` : 'Specifications from the supplier.' }}
             {{ accessory ? 'Versions can vary by region' : `${p.brand} offers lens, housing and regional variants of many models` }},
             so we confirm the exact version in your quotation.
           </p>

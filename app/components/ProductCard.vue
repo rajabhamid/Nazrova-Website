@@ -20,7 +20,7 @@ const to = computed(() => `/products/${props.product.slug}`)
 // code "DS-2CD1343G2-LIU" and title "4MP Smart Hybrid Light Turret"
 const parts = computed(() => {
   const p = props.product
-  const rest = p.name.startsWith(p.brand + ' ') ? p.name.slice(p.brand.length + 1) : p.name
+  const rest = p.brand && p.name.startsWith(p.brand + ' ') ? p.name.slice(p.brand.length + 1) : p.name
   const [first = '', ...others] = rest.split(' ')
   const looksLikeCode = /\d/.test(first) && /[A-Z]/.test(first) && others.length > 0
   return looksLikeCode ? { code: first, title: others.join(' ') } : { code: p.model, title: rest }
@@ -33,7 +33,7 @@ const parts = computed(() => {
   <article class="card">
     <NuxtLink :to="to" class="card__media" tabindex="-1" aria-hidden="true">
       <span class="card__chips">
-        <span class="card__brand">{{ product.brand }}</span>
+        <span v-if="product.brand" class="card__brand">{{ product.brand }}</span>
         <span class="card__type">{{ category }}</span>
       </span>
       <span class="card__photo">
@@ -140,6 +140,7 @@ const parts = computed(() => {
   letter-spacing: 0.01em;
 }
 .card__type {
+  margin-left: auto;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.85);

@@ -122,7 +122,7 @@ Make sure your dealer agreements allow you to use each brand's product photos an
 
 ### Accessory sections
 
-Cat 6 Wire, RJ Wire, Hard Drive, and Power Adapters & Supplies sit under the brands in the side menu. Edit their names,
+Cat 6 Wire, RG Wire, Hard Drive, and Power Adapters & Supplies sit under the brands in the side menu. Edit their names,
 descriptions and WhatsApp messages in `accessories` in `app/data/products.ts`. Link straight to one with, for example,
 `/products?category=hard-drive`. A section with no products shows a WhatsApp enquiry button; give a product that section's
 id as its `category` and it shows product cards instead.

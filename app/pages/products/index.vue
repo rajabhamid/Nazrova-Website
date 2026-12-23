@@ -14,7 +14,7 @@ type BrandFilter = string // a brand id, or 'all'
 const brandIds = brands.map((b) => b.id)
 const categoryIds: CategoryId[] = [...categories, ...accessories].map((c) => c.id)
 
-const brandOf = (p: Product) => p.brand.toLowerCase()
+const brandOf = (p: Product) => (p.brand ?? '').toLowerCase()
 const parseBrand = (v: unknown): BrandFilter => (brandIds.includes(String(v)) ? String(v) : 'all')
 const parseCategory = (v: unknown): CategoryId | 'all' =>
   categoryIds.includes(String(v) as CategoryId) ? (String(v) as CategoryId) : 'all'

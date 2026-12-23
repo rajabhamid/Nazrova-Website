@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Accessories: network cable, RJ45 leads, hard drives and power supplies.
+   Accessories: network and RG59 cable, RJ45 leads, hard drives and power supplies.
    Specifications are taken from each maker's published product pages and
    datasheets (see `source` on each product), checked in December 2026.
    Confirm the exact version and stock before quoting.
@@ -162,7 +162,7 @@ export const accessoryProducts: Product[] = [
     model: 'PFM972-6U-1/2/3',
     series: 'Patch cord',
     name: 'Dahua PFM972-6U RJ45 Patch Cord, 1 to 3 m',
-    category: 'rj-wire',
+    category: 'cat-6-wire',
     imageRemote: img('dahua-pfm972-6u-rj45-patch-cord'),
     fallback: '/images/fallback/patch-cord.svg',
     summary: 'A ready-made Cat 6 lead with RJ45 plugs on both ends, in 1, 2 or 3 m.',
@@ -188,7 +188,7 @@ export const accessoryProducts: Product[] = [
     model: 'DS-1NP6UEC0',
     series: 'Patch cord',
     name: 'Hikvision DS-1NP6UEC0 RJ45 Patch Cord, 0.5 to 10 m',
-    category: 'rj-wire',
+    category: 'cat-6-wire',
     imageRemote: img('hikvision-ds-1np6uec0-rj45-patch-cord'),
     fallback: '/images/fallback/patch-cord.svg',
     summary: 'A gigabit Cat 6 lead in six lengths, from 0.5 m up to 10 m.',
@@ -209,6 +209,40 @@ export const accessoryProducts: Product[] = [
     bestFor: ['Recorders', 'Network switches', 'Routers'],
     placement: 'Indoor',
     source: 'https://www.hikvision.com/cz/products/premises-distribution-system/copper/patch-cord/ds-1np6uec0'
+  },
+  {
+    slug: 'rg59-cctv-cable-roll-80-yards',
+    model: 'RG59, 80 yards',
+    series: 'CCTV cable roll',
+    name: 'RG59 CCTV Cable Roll, 80 Yards',
+    category: 'rg-wire',
+    imageRemote: img('rg59-cctv-cable-roll-80-yards'),
+    fallback: '/images/fallback/cable-roll.svg',
+    summary: 'An 80-yard roll of pure copper RG59 cable with video and power wires in one PVC jacket.',
+    description: [
+      'An 80-yard RG59 roll with a 20-gauge pure copper core and 24 copper wires, for a strong video signal with little interference. The 10 + 10 power cables run in the same jacket, so each camera needs one cable and the installation stays tidy.',
+      'It suits DVR camera systems in homes, offices and commercial buildings, with camera runs of up to 80 yards. The durable PVC coating protects the wires against wear, heat and weather.'
+    ],
+    keySpecs: ['80 yards, RG59', '20-gauge pure copper core', 'Video and power in one cable'],
+    specs: [
+      { label: 'Cable type', value: 'RG59 CCTV cable roll' },
+      { label: 'Length', value: '80 yards' },
+      { label: 'Core', value: '20-gauge thick, pure copper' },
+      { label: 'Video cable', value: '24 copper wires' },
+      { label: 'Power cables', value: '10 + 10' },
+      { label: 'Outer coating', value: 'Premium PVC, weather resistant' },
+      { label: 'Works with', value: 'DVR, NVR, analog cameras, AHD/TVI/CVI' },
+      { label: 'Maximum run', value: '80 yards' }
+    ],
+    features: [
+      '24 copper wires for a clear video signal',
+      '10 + 10 power cables for a stable supply',
+      'Durable PVC coating protects against wear, heat and weather',
+      'Suits long camera runs of up to 80 yards'
+    ],
+    bestFor: ['Homes', 'Offices', 'Commercial installations'],
+    placement: 'Indoor and outdoor',
+    source: 'Supplier listing provided by Nazrova, December 2026'
   },
   skyhawk(2, 'ST2000VX017', 8),
   skyhawk(4, 'ST4000VX016', 16),
