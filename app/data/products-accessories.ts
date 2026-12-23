@@ -288,88 +288,36 @@ export const accessoryProducts: Product[] = [
     source: 'Supplier listing provided by Nazrova, December 2026'
   },
   {
-    slug: 'dahua-pfm320d-12v-2a-power-adapter',
-    brand: 'Dahua',
-    model: 'PFM320D series',
+    slug: 'power-adapter-12v-1a',
+    model: '12V 1A, refurbished',
     series: 'Power adapter',
-    name: 'Dahua PFM320D 12V 2A Power Adapter',
+    name: 'CCTV Power Adapter 12V 1A, Refurbished',
     category: 'power',
-    imageRemote: img('dahua-pfm320d-12v-2a-power-adapter'),
+    imageRemote: img('power-adapter-12v-1a'),
     fallback: '/images/fallback/power-adapter.svg',
-    summary: 'A 12 V, 2 A adapter with surge, temperature and overcurrent protection.',
+    summary: 'A refurbished 12 V, 1 A plug-in adapter for a CCTV or Wi-Fi camera, DVR or NVR.',
     description: [
-      'A plug-in adapter that powers a 12 V DC device drawing up to 2 A. It protects against surges, overheating and overcurrent, and an indicator light shows when it is working. Plug types vary, so tell us which one you need.'
+      'A compact plug-in adapter with a steady 12 V, 1 A output for devices that need up to 1 A. It is refurbished and tested, which makes it a low-cost replacement for a worn-out adapter or a spare to keep ready.',
+      'Its small size fits tight spaces. Check the current printed on your camera or recorder before you order: if it needs more than 1 A, choose a larger size.'
     ],
-    keySpecs: ['12 V DC, 2 A output', '100–240 V input', 'Surge and overcurrent protection'],
+    keySpecs: ['12 V DC, 1 A output', 'Refurbished, fully tested', 'Compact plug-in design'],
     specs: [
-      { label: 'Input', value: '100–240 V, 50/60 Hz, 0.6 A' },
-      { label: 'Output', value: '12 V DC, 2 A' },
-      { label: 'DC plug', value: '5.5 × 2.1 mm' },
-      { label: 'Input plug', value: 'European, British or North American version' },
-      { label: 'Leads', value: 'AC 50 cm, DC 80 cm' },
-      { label: 'Operating temperature', value: '−30 °C to 70 °C' },
-      { label: 'Size and weight', value: '104 × 45 × 33 mm, 170 g' }
+      { label: 'Output', value: 'DC 12 V, 1 A' },
+      { label: 'Condition', value: 'Refurbished, fully tested and working' },
+      { label: 'Type', value: 'Plug-in adapter with DC lead' },
+      { label: 'Works with', value: 'Most CCTV cameras, Wi-Fi cameras, DVRs, NVRs and networking equipment that need up to 1 A' },
+      { label: 'Other sizes', value: '2 A, 5 A, 8 A, 10 A, 14 A and 18 A' }
     ],
-    features: ['Indicator light', 'Surge and over-temperature protection', 'Wide input voltage'],
-    bestFor: ['Single 12 V cameras', 'Replacement adapters'],
+    features: [
+      'Stable 12 V output protects connected devices',
+      'Works with most security cameras and networking equipment',
+      'Refurbished and quality checked',
+      'Compact, easy to fit in tight spaces',
+      'Low-cost replacement or backup'
+    ],
+    bestFor: ['Single cameras', 'Replacement adapters', 'Backups'],
     placement: 'Indoor',
-    source: 'https://www.dahuasecurity.com/au/products/accessories/power-adapters-&-supplies/dc-power-adapter/pfm320d-series'
-  },
-  {
-    slug: 'dahua-pfm341-9ch-power-supply-box',
-    brand: 'Dahua',
-    model: 'PFM341-9CH',
-    series: 'Power supply box',
-    name: 'Dahua PFM341-9CH 12V 5A Power Supply Box, 9 Outputs',
-    category: 'power',
-    imageRemote: img('dahua-pfm341-9ch-power-supply-box'),
-    fallback: '/images/fallback/power-box.svg',
-    summary: 'One lockable metal box that powers up to nine 12 V cameras, 5 A in total.',
-    description: [
-      'A wall-mounted power box with nine fused 12 V outputs, so one mains connection replaces a row of separate adapters. The 5 A total is shared between the outputs, so add up what your cameras draw before choosing it.'
-    ],
-    keySpecs: ['9 outputs, 12 V DC', '5 A in total', 'Fuse and LED for each output'],
-    specs: [
-      { label: 'Input', value: 'AC 90–264 V' },
-      { label: 'Outputs', value: '9 × 12 V DC' },
-      { label: 'Maximum output', value: '5 A in total' },
-      { label: 'Output protection', value: '9 replaceable fuses, up to 2.5 A per output' },
-      { label: 'Efficiency', value: '84%' },
-      { label: 'Installation', value: 'Wall mount, lockable metal case' },
-      { label: 'Size and weight', value: '165 × 165 × 50 mm, 0.9 kg' }
-    ],
-    features: ['A fuse for each output', 'LED for each output', 'Lockable metal case'],
-    bestFor: ['Small 12 V camera systems', 'Homes', 'Shops'],
-    placement: 'Indoor',
-    source: 'https://www.dahuasecurity.com/products/accessories/power-adapters-&-supplies/distributed-power/pfm341-9ch'
-  },
-  {
-    slug: 'dahua-pfm342-9ch-power-supply-box',
-    brand: 'Dahua',
-    model: 'PFM342-9CH',
-    series: 'Power supply box',
-    name: 'Dahua PFM342-9CH 12V 10A Power Supply Box, 9 Outputs',
-    category: 'power',
-    imageRemote: img('dahua-pfm342-9ch-power-supply-box'),
-    fallback: '/images/fallback/power-box.svg',
-    summary: 'A 120 W power box with nine fused outputs for cameras that draw more current.',
-    description: [
-      'A wall-mounted power box with nine fused 12 V outputs and 10 A in total, twice the capacity of the PFM341-9CH. Use it where cameras have strong night lighting or motors and draw more power. The 10 A total is shared between the outputs.'
-    ],
-    keySpecs: ['9 outputs, 12 V DC', '10 A (120 W) in total', 'Fuse and LED for each output'],
-    specs: [
-      { label: 'Input', value: 'AC 90–264 V' },
-      { label: 'Outputs', value: '9 × 12 V DC' },
-      { label: 'Maximum output', value: '10 A, 120 W in total' },
-      { label: 'Output protection', value: '9 replaceable fuses, up to 3 A per output' },
-      { label: 'Efficiency', value: '87%' },
-      { label: 'Operating temperature', value: '−20 °C to 45 °C' },
-      { label: 'Installation', value: 'Wall mount' },
-      { label: 'Size and weight', value: '315 × 215 × 53 mm, 2.47 kg' }
-    ],
-    features: ['A fuse for each output', 'LED for each output', 'Overload and over-voltage protection'],
-    bestFor: ['Larger 12 V camera systems', 'Shops', 'Warehouses'],
-    placement: 'Indoor',
-    source: 'https://www.dahuasecurity.com/products/accessories/power-adapters-&-supplies/distributed-power/pfm342-9ch'
+    // Photo supplied by Nazrova; its label reads 12V 2A. Replace it with a photo of the 1A unit before going live.
+    source: 'Supplier listing provided by Nazrova, December 2026'
   }
 ]
