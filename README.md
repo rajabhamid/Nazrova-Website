@@ -119,6 +119,13 @@ Make sure your dealer agreements allow you to use each brand's product photos an
 3. Pick a `fallback` illustration from `public/images/fallback/` and set `featured: true` to show it on the home page.
 4. Run `npm run images` again.
 
+### Accessory sections
+
+Cat 6 Wire, RJ Wire, Hard Drive, and Power Adapters & Supplies sit under the brands in the side menu. Edit their names,
+descriptions and WhatsApp messages in `accessories` in `app/data/products.ts`. Link straight to one with, for example,
+`/products?category=hard-drive`. A section with no products shows a WhatsApp enquiry button; give a product that section's
+id as its `category` and it shows product cards instead.
+
 ### Adding a brand
 
 Add it to `brands` in `app/data/products.ts`, add its name to `BrandName`, create a `products-<brand>.ts` file like the

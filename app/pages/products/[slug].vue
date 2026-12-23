@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { products, getProduct, getCategory, getBrand } from '~/data/products'
+import { products, accessories, getProduct, getCategory, getBrand } from '~/data/products'
 
 const route = useRoute()
 const product = computed(() => getProduct(String(route.params.slug)))
@@ -11,6 +11,7 @@ if (!product.value) {
 const p = product.value!
 const category = getCategory(p.category)
 const brand = getBrand(p.brand)
+const kind = accessories.some((a) => a.id === p.category) ? 'product' : p.category === 'recorder' ? 'recorder' : 'camera'
 const { productMessage } = useWhatsApp()
 
 // Same type from the same brand first, then the same type from other brands
@@ -102,7 +103,7 @@ useHead({
     <section class="section-sm specs-wrap">
       <div class="container specs__grid">
         <div class="prose">
-          <h2>About this {{ p.category === 'recorder' ? 'recorder' : 'camera' }}</h2>
+          <h2>About this {{ kind }}</h2>
           <p v-for="(d, i) in p.description" :key="i">{{ d }}</p>
 
           <h3>Features</h3>

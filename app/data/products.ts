@@ -13,7 +13,9 @@ import tiandyImages from './tiandy-images.json'
 import { hikvisionProducts } from './products-hikvision'
 import { dahuaProducts } from './products-dahua'
 
-export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder'
+export type AccessoryId = 'cat-6-wire' | 'rj-wire' | 'hard-drive' | 'power'
+
+export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder' | AccessoryId
 
 export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy'
 
@@ -79,6 +81,41 @@ export const categories: Category[] = [
   { id: 'wifi', label: 'Wi-Fi', description: 'Cameras that connect over Wi-Fi and record to a memory card. No recorder needed.' },
   { id: 'solar', label: 'Solar and 4G', description: 'Cameras for sites without mains power or wired internet.' },
   { id: 'recorder', label: 'Recorders', description: 'NVRs that store footage and power cameras over a single cable.' }
+]
+
+/** Accessory sections, listed under the brands on the products page. A section with no
+    products yet shows its description and a WhatsApp button instead of product cards. */
+export interface Accessory extends Category {
+  id: AccessoryId
+  /** WhatsApp message used while the section has no products */
+  message: string
+}
+
+export const accessories: Accessory[] = [
+  {
+    id: 'cat-6-wire',
+    label: 'Cat 6 Wire',
+    description: 'Network cable that carries video and PoE power from the recorder or switch to each camera.',
+    message: "Hi Nazrova, I'm interested in Cat 6 wire. Could you share the options, price and availability?"
+  },
+  {
+    id: 'rj-wire',
+    label: 'RJ Wire',
+    description: 'Network leads with RJ45 plugs for connecting cameras, recorders, switches and routers.',
+    message: "Hi Nazrova, I'm interested in RJ wire. Could you share the options, price and availability?"
+  },
+  {
+    id: 'hard-drive',
+    label: 'Hard Drive',
+    description: 'Storage for your recorder. The size you need depends on the number of cameras and how long you keep footage.',
+    message: "Hi Nazrova, I'm interested in a hard drive for my recorder. Could you share the options, price and availability?"
+  },
+  {
+    id: 'power',
+    label: 'Power Adapters & Supplies',
+    description: 'Power for cameras and recorders, matched to the voltage and current each device needs.',
+    message: "Hi Nazrova, I'm interested in power adapters and supplies. Could you share the options, price and availability?"
+  }
 ]
 
 const imageMap = tiandyImages as Record<string, string>
@@ -2266,7 +2303,7 @@ const tiandyProducts: Product[] = [
 /** Every product, grouped by brand in the order of `brands` */
 export const products: Product[] = [...hikvisionProducts, ...dahuaProducts, ...tiandyProducts]
 
-/** Categories that currently have at least one product (empty ones are hidden on the site) */
+/** Camera and recorder types that currently have at least one product (empty ones are hidden on the site) */
 export const activeCategories = categories.filter((c) => products.some((p) => p.category === c.id))
 
 export function getProduct(slug: string) {
@@ -2274,7 +2311,7 @@ export function getProduct(slug: string) {
 }
 
 export function getCategory(id: CategoryId) {
-  return categories.find((c) => c.id === id)
+  return [...categories, ...accessories].find((c) => c.id === id)
 }
 
 export function getBrand(name: BrandName) {
