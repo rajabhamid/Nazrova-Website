@@ -9,68 +9,39 @@ import brandImages from './brand-images.json'
 
 const img = (slug: string) => (brandImages as Record<string, string>)[slug] ?? ''
 
-/** The surveillance drives in a range differ only in size, model and a few figures */
-const skyhawk = (tb: number, model: string, bays: number): Product => ({
-  slug: `seagate-skyhawk-${tb}tb-${model.toLowerCase()}`,
-  brand: 'Seagate',
-  model,
-  series: 'SkyHawk',
-  name: `Seagate ${model} SkyHawk ${tb}TB Hard Drive`,
-  category: 'hard-drive',
-  imageRemote: img(`seagate-skyhawk-${tb}tb-${model.toLowerCase()}`),
-  fallback: '/images/fallback/hard-drive.svg',
-  summary: `A ${tb}TB hard drive made for recorders that run day and night.`,
-  description: [
-    `A ${tb}TB SkyHawk drive for NVRs and DVRs. It is designed for always-on recording, supports up to 64 cameras and suits recorders with up to ${bays} drive bays. How many days it holds depends on the number of cameras, their resolution and the recording mode.`
-  ],
-  keySpecs: [`${tb}TB, 3.5-inch SATA`, 'Up to 64 cameras', '3-year limited warranty'],
-  specs: [
-    { label: 'Capacity', value: `${tb}TB` },
-    { label: 'Form factor', value: '3.5-inch' },
-    { label: 'Interface', value: 'SATA 6 Gb/s' },
-    { label: 'Cache', value: '256 MB' },
-    { label: 'Recording technology', value: 'CMR' },
-    { label: 'Cameras supported', value: 'Up to 64' },
-    { label: 'Drive bays supported', value: `Up to ${bays}` },
-    { label: 'Workload rating', value: '180 TB a year' },
-    { label: 'Warranty', value: '3-year limited' }
-  ],
-  features: ['Designed for always-on recording', 'SkyHawk Health Management', 'CMR recording'],
-  bestFor: ['NVRs', 'DVRs'],
-  placement: 'Inside the recorder',
-  source:
-    'https://www.seagate.com/content/dam/seagate/en_as/content-fragments/products/datasheets/skyhawk-ai-hm/skyhawk-3-5-hdd-DS1902-17-2107US-July-2021-en_AS.pdf'
-})
-
-const wdPurple = (tb: number, model: string, bays: number): Product => ({
-  slug: `wd-purple-${tb}tb-${model.toLowerCase()}`,
-  brand: 'WD',
-  model,
-  series: 'Purple',
-  name: `WD ${model} Purple ${tb}TB Hard Drive`,
-  category: 'hard-drive',
-  imageRemote: img(`wd-purple-${tb}tb-${model.toLowerCase()}`),
-  fallback: '/images/fallback/hard-drive.svg',
-  summary: `A ${tb}TB surveillance hard drive for recorders that never switch off.`,
-  description: [
-    `A ${tb}TB WD Purple drive for NVRs and DVRs that record around the clock. AllFrame technology helps reduce frame loss, and the drive suits recorders with up to ${bays} drive bays. How many days it holds depends on the number of cameras, their resolution and the recording mode.`
-  ],
-  keySpecs: [`${tb}TB, 3.5-inch SATA`, 'Up to 64 HD cameras', '3-year limited warranty'],
-  specs: [
-    { label: 'Capacity', value: `${tb}TB` },
-    { label: 'Form factor', value: '3.5-inch' },
-    { label: 'Interface', value: 'SATA 6 Gb/s' },
-    { label: 'Cache', value: '256 MB' },
-    { label: 'Recording technology', value: 'CMR' },
-    { label: 'Cameras supported', value: 'Up to 64 HD cameras' },
-    { label: 'Drive bays supported', value: `Up to ${bays}` },
-    { label: 'Warranty', value: '3-year limited' }
-  ],
-  features: ['Built for 24/7 surveillance recording', 'AllFrame technology', 'CMR recording'],
-  bestFor: ['NVRs', 'DVRs'],
-  placement: 'Inside the recorder',
-  source: 'https://www.westerndigital.com/products/internal-drives/wd-purple-hdd'
-})
+/** Imported drives: the four sizes share everything but the text about capacity */
+const hardDrive = (size: string, summary: string, description: string, extra: { features: string[]; bestFor: string[]; footage: string }): Product => {
+  const slug = `hard-drive-${size.toLowerCase()}`
+  return {
+    slug,
+    model: '3.5-inch SATA',
+    series: 'Hard drive',
+    name: `Imported Hard Drive, ${size}`,
+    category: 'hard-drive',
+    imageRemote: img(slug),
+    fallback: '/images/fallback/hard-drive.svg',
+    summary,
+    description: [
+      description,
+      'This is an imported, refurbished drive, not a new sealed one, and Nazrova covers it with a 6-month warranty. The brand depends on the stock we have, so the drive you receive may look different from the photo.'
+    ],
+    keySpecs: [`${size}, 3.5-inch SATA`, 'For DVRs, NVRs and desktop PCs', '6-month warranty'],
+    specs: [
+      { label: 'Capacity', value: size },
+      { label: 'Form factor', value: '3.5-inch internal' },
+      { label: 'Interface', value: 'SATA' },
+      { label: 'Works with', value: 'DVRs, NVRs and desktop PCs' },
+      { label: 'Recording time', value: extra.footage },
+      { label: 'Condition', value: 'Imported, refurbished' },
+      { label: 'Warranty', value: '6 months from Nazrova' }
+    ],
+    features: [...extra.features, 'Standard SATA connection', '6-month warranty from Nazrova'],
+    bestFor: extra.bestFor,
+    placement: 'Inside the recorder or PC',
+    // Photos are examples found online. Get permission or use your own photos before going live.
+    source: 'Details provided by Nazrova, December 2026. Recording time: 4 cameras, all day, 4 Mbps each (172.8 GB a day).'
+  }
+}
 
 export const accessoryProducts: Product[] = [
   {
@@ -245,14 +216,30 @@ export const accessoryProducts: Product[] = [
     // Photo: WCCTV (wcctv.co.za), CB10-1 RG59 Power White 100m. Get their permission or use your own photo before going live.
     source: 'Supplier listing provided by Nazrova, December 2026'
   },
-  skyhawk(2, 'ST2000VX017', 8),
-  skyhawk(4, 'ST4000VX016', 16),
-  skyhawk(6, 'ST6000VX009', 16),
-  skyhawk(8, 'ST8000VX010', 16),
-  wdPurple(2, 'WD22PURZ', 8),
-  wdPurple(4, 'WD43PURZ', 16),
-  wdPurple(6, 'WD64PURZ', 16),
-  wdPurple(8, 'WD85PURZ', 16),
+  hardDrive(
+    '500GB',
+    'A low-cost 500GB drive for a small camera system or a basic PC.',
+    'The smallest and most affordable size, for one to four cameras where a few days of recordings are enough. It suits a small home or shop, or a recorder set to save video only when something moves.',
+    { features: ['Lowest-cost size', 'Good for motion-only recording'], bestFor: ['Small homes', 'Small shops', 'Basic PCs'], footage: 'About 3 days with 4 cameras (estimate)' }
+  ),
+  hardDrive(
+    '1TB',
+    'A 1TB drive that suits most four-camera systems at home or in a shop.',
+    'A practical size for a typical four-camera system. It holds about twice as much as a 500GB drive, so you have more time to go back and check an incident before old footage is replaced.',
+    { features: ['Popular size for four cameras', 'Twice the space of 500GB'], bestFor: ['Homes', 'Shops', 'Desktop PCs'], footage: 'About 6 days with 4 cameras (estimate)' }
+  ),
+  hardDrive(
+    '2TB',
+    'A 2TB drive for longer recordings, or for systems with four to eight cameras.',
+    'More room for offices, larger homes and shops that run four to eight cameras or record at higher resolution. With four cameras it can keep well over a week of footage.',
+    { features: ['Room for more cameras or higher resolution', 'Over a week of footage with four cameras'], bestFor: ['Offices', 'Larger homes', 'Busy shops'], footage: 'About 12 days with 4 cameras (estimate)' }
+  ),
+  hardDrive(
+    '4TB',
+    'A 4TB drive for eight or more cameras, or for keeping footage for weeks.',
+    'The largest size here, for warehouses, offices and shops with eight or more cameras, or where footage must be kept for longer. Some older recorders cannot use a drive this large, so send us your DVR or NVR model and we will check.',
+    { features: ['Largest size we list', 'Suits eight or more cameras'], bestFor: ['Warehouses', 'Offices', 'Larger camera systems'], footage: 'About 23 days with 4 cameras (estimate)' }
+  ),
   {
     slug: 'power-supply-12v-5a',
     model: '12V 5A, 60 W',

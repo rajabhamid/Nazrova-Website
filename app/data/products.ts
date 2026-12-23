@@ -18,8 +18,7 @@ export type AccessoryId = 'cat-6-wire' | 'rg-wire' | 'hard-drive' | 'power' | 'm
 
 export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder' | AccessoryId
 
-/** Seagate and WD make accessories only, so they are not in `brands` (the camera brands) */
-export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy' | 'Seagate' | 'WD'
+export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy'
 
 export interface Brand {
   /** used in links, e.g. /products?brand=hikvision */
