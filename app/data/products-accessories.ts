@@ -181,34 +181,6 @@ export const accessoryProducts: Product[] = [
     source: 'https://www.dahuasecurity.com/products/All-Products/Accessories/Cabling/Cabling-Accessory/PFM972-6U-3'
   },
   {
-    slug: 'hikvision-ds-1np6uec0-rj45-patch-cord',
-    brand: 'Hikvision',
-    model: 'DS-1NP6UEC0',
-    series: 'Patch cord',
-    name: 'Hikvision DS-1NP6UEC0 RJ45 Patch Cord, 0.5 to 10 m',
-    category: 'cat-6-wire',
-    imageRemote: img('hikvision-ds-1np6uec0-rj45-patch-cord'),
-    fallback: '/images/fallback/patch-cord.svg',
-    summary: 'A gigabit Cat 6 lead in six lengths, from 0.5 m up to 10 m.',
-    description: [
-      'A Cat 6 patch cord with bare copper conductors for links between recorders, switches, routers and cameras. It suits gigabit networks and comes in six lengths, so the rack stays tidy.'
-    ],
-    keySpecs: ['0.5, 1, 2, 3, 5 or 10 m', 'Suits gigabit networks', 'Bare copper, 24 AWG'],
-    specs: [
-      { label: 'Category', value: 'Cat 6 U/UTP' },
-      { label: 'Lengths', value: '0.5, 1, 2, 3, 5 or 10 m' },
-      { label: 'Conductor', value: 'Bare copper (99.95%), 7 × 0.2 mm, 24 AWG' },
-      { label: 'Network speeds', value: '10, 100 and 1000 Mbps Ethernet' },
-      { label: 'Operating voltage', value: '57 V' },
-      { label: 'Sheath', value: 'PVC, 5.8 mm; orange or grey' },
-      { label: 'Compliance', value: 'TIA-568.2-D, ISO/IEC 11801, RoHS 2.0' }
-    ],
-    features: ['Six lengths', 'Gold-plated plug contacts', 'Bare copper conductors'],
-    bestFor: ['Recorders', 'Network switches', 'Routers'],
-    placement: 'Indoor',
-    source: 'https://www.hikvision.com/cz/products/premises-distribution-system/copper/patch-cord/ds-1np6uec0'
-  },
-  {
     slug: 'rg59-cctv-cable-roll-80-yards',
     model: 'RG59, 80 yards',
     series: 'CCTV cable roll',
