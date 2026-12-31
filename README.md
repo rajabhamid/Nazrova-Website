@@ -140,7 +140,7 @@ others, and add its list to `products` at the bottom of `products.ts`. It then a
 npm run generate
 ```
 
-Upload the contents of `.output/public/`. All 102 pages are pre-rendered, so no server is needed.
+Upload the contents of `.output/public/`. All 101 pages are pre-rendered, so no server is needed.
 
 **Node server:**
 
