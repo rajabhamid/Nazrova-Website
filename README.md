@@ -85,6 +85,7 @@ kept in the address, so you can link straight to them, e.g. `/products?brand=hik
 | Brands and their descriptions, categories, Tiandy products | `app/data/products.ts` |
 | Hikvision products | `app/data/products-hikvision.ts` |
 | Dahua products | `app/data/products-dahua.ts` |
+| Accessories: cable, RJ45 leads, hard drives, power | `app/data/products-accessories.ts` |
 | Product photo links | `app/data/tiandy-images.json` (Tiandy), `app/data/brand-images.json` (Hikvision, Dahua) |
 | Day-and-night timeline, property setups, process steps, FAQs | `app/data/content.ts` |
 | Colours, fonts, spacing | `app/assets/css/main.css` (tokens at the top) |
@@ -119,6 +120,13 @@ Make sure your dealer agreements allow you to use each brand's product photos an
 3. Pick a `fallback` illustration from `public/images/fallback/` and set `featured: true` to show it on the home page.
 4. Run `npm run images` again.
 
+### Accessory sections
+
+Cat 6 Wire, RG Wire, Hard Drive, Power Adapters & Supplies, and Camera Mounts & Stands sit under the brands in the side menu. Edit their names,
+descriptions and WhatsApp messages in `accessories` in `app/data/products.ts`. Link straight to one with, for example,
+`/products?category=hard-drive`. A section with no products shows a WhatsApp enquiry button; give a product that section's
+id as its `category` and it shows product cards instead.
+
 ### Adding a brand
 
 Add it to `brands` in `app/data/products.ts`, add its name to `BrandName`, create a `products-<brand>.ts` file like the
@@ -132,7 +140,7 @@ others, and add its list to `products` at the bottom of `products.ts`. It then a
 npm run generate
 ```
 
-Upload the contents of `.output/public/`. All 85 pages are pre-rendered, so no server is needed.
+Upload the contents of `.output/public/`. All 101 pages are pre-rendered, so no server is needed.
 
 **Node server:**
 

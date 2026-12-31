@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { products, brands, categories, activeCategories, type CategoryId, type Product } from '~/data/products'
+import { products, brands, categories, accessories, activeCategories, isAccessory, getCategory, type CategoryId, type Product } from '~/data/products'
 
 useSeoMeta({
   title: 'Hikvision, Dahua and Tiandy cameras and recorders',
@@ -12,9 +12,9 @@ const router = useRouter()
 
 type BrandFilter = string // a brand id, or 'all'
 const brandIds = brands.map((b) => b.id)
-const categoryIds = categories.map((c) => c.id)
+const categoryIds: CategoryId[] = [...categories, ...accessories].map((c) => c.id)
 
-const brandOf = (p: Product) => p.brand.toLowerCase()
+const brandOf = (p: Product) => (p.brand ?? '').toLowerCase()
 const parseBrand = (v: unknown): BrandFilter => (brandIds.includes(String(v)) ? String(v) : 'all')
 const parseCategory = (v: unknown): CategoryId | 'all' =>
   categoryIds.includes(String(v) as CategoryId) ? (String(v) as CategoryId) : 'all'
@@ -30,6 +30,8 @@ const page = ref(1)
 function applyRoute() {
   brand.value = parseBrand(route.query.brand)
   category.value = parseCategory(route.query.category)
+  // accessory sections are not split by brand
+  if (activeAccessory.value) brand.value = 'all'
   query.value = String(route.query.q ?? '')
   page.value = Math.max(1, Number.parseInt(String(route.query.page ?? '1'), 10) || 1)
 }
@@ -47,8 +49,11 @@ watch([brand, category, query, page], ([b, c, q, n]) => {
   })
 })
 
+/** Brand totals cover cameras and recorders; accessories are counted in their own sections */
 function count(b: BrandFilter, c: CategoryId | 'all') {
-  return products.filter((p) => (b === 'all' || brandOf(p) === b) && (c === 'all' || p.category === c)).length
+  return products.filter(
+    (p) => (b === 'all' || brandOf(p) === b) && (c === 'all' ? !isAccessory(p) : p.category === c)
+  ).length
 }
 
 /** Product types that a brand actually has, in the usual order */
@@ -57,21 +62,27 @@ function typesFor(b: BrandFilter) {
 }
 
 const brandNav = computed(() => [
-  { id: 'all', name: 'All brands', count: products.length },
+  { id: 'all', name: 'All brands', count: count('all', 'all') },
   ...brands.map((b) => ({ id: b.id, name: b.name, count: count(b.id, 'all') }))
 ])
 
 const filtered = computed(() => {
   const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
-  return products.filter((p) => {
+  const matches = products.filter((p) => {
     if (brand.value !== 'all' && brandOf(p) !== brand.value) return false
     if (category.value !== 'all' && p.category !== category.value) return false
-    if (!words.length) return true
-    const hay = [p.brand, p.model, p.series, p.name, p.summary, ...p.keySpecs, ...p.bestFor, ...p.features]
+    // accessories show in their own sections, and in any search
+    if (!words.length) return category.value !== 'all' || !isAccessory(p)
+    const hay = [getCategory(p.category)?.label, p.brand, p.model, p.series, p.name, p.summary, ...p.keySpecs, ...p.bestFor, ...p.features]
       .join(' ')
       .toLowerCase()
     return words.every((w) => hay.includes(w))
   })
+  if (!words.length) return matches
+  // products whose name or type contains the exact search come first
+  const phrase = words.join(' ')
+  const exact = (p: Product) => `${p.name} ${getCategory(p.category)?.label}`.toLowerCase().includes(phrase)
+  return [...matches.filter(exact), ...matches.filter((p) => !exact(p))]
 })
 
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
@@ -81,6 +92,11 @@ const range = computed(() => ({
   from: filtered.value.length ? (currentPage.value - 1) * PAGE_SIZE + 1 : 0,
   to: Math.min(currentPage.value * PAGE_SIZE, filtered.value.length)
 }))
+
+/** An accessory section without products shows a WhatsApp enquiry instead of an empty list */
+const enquireOnly = computed(
+  () => !!activeAccessory.value && !query.value.trim() && count('all', activeAccessory.value.id) === 0
+)
 
 const resultsEl = ref<HTMLElement | null>(null)
 function goToPage(n: number) {
@@ -92,12 +108,16 @@ function goToPage(n: number) {
 const activeBrand = computed(() => brands.find((b) => b.id === brand.value))
 const activeCategory = computed(() => categories.find((c) => c.id === category.value))
 
+const activeAccessory = computed(() => accessories.find((a) => a.id === category.value))
+
 const heading = computed(() => {
+  if (activeAccessory.value) return activeAccessory.value.label
   const b = activeBrand.value?.name ?? 'All brands'
   return activeCategory.value ? `${b}: ${activeCategory.value.label}` : b
 })
 const description = computed(
   () =>
+    activeAccessory.value?.description ??
     activeCategory.value?.description ??
     activeBrand.value?.description ??
     'Cameras and recorders from Hikvision, Dahua and Tiandy. Choose a brand on the left, or search by model, feature or place.'
@@ -110,6 +130,12 @@ function pickBrand(id: BrandFilter) {
 }
 function pickType(id: CategoryId | 'all') {
   category.value = category.value === id ? 'all' : id
+  page.value = 1
+}
+function pickAccessory(id: CategoryId) {
+  brand.value = 'all'
+  category.value = id
+  query.value = ''
   page.value = 1
 }
 function clearFilters() {
@@ -145,28 +171,38 @@ function clearFilters() {
               />
             </label>
 
-            <nav class="brands" aria-label="Brands">
+            <nav class="brands" aria-label="Brands and accessories">
               <p class="side__title">Brands</p>
               <ul class="brands__list">
-                <li v-for="b in brandNav" :key="b.id" class="brand" :class="{ 'is-open': brand === b.id }">
+                <li v-for="b in brandNav" :key="b.id" class="brand" :class="{ 'is-open': brand === b.id && !activeAccessory }">
                   <button
                     type="button"
                     class="brand__btn"
                     :aria-pressed="brand === b.id && category === 'all'"
-                    :aria-expanded="brand === b.id"
+                    :aria-expanded="brand === b.id && !activeAccessory"
                     @click="pickBrand(b.id)"
                   >
                     <span class="brand__name">{{ b.name }}</span>
                     <span class="brand__count">{{ b.count }}</span>
                     <UiIcon name="chevron" :size="16" class="brand__chev" />
                   </button>
-                  <ul v-if="brand === b.id" class="types">
+                  <ul v-if="brand === b.id && !activeAccessory" class="types">
                     <li v-for="c in typesFor(b.id)" :key="c.id">
                       <button type="button" class="type" :aria-pressed="category === c.id" @click="pickType(c.id)">
                         {{ c.label }} <span>{{ count(b.id, c.id) }}</span>
                       </button>
                     </li>
                   </ul>
+                </li>
+              </ul>
+
+              <p id="accessories-title" class="side__title side__title--accessories">Accessories</p>
+              <ul class="brands__list" aria-labelledby="accessories-title">
+                <li v-for="a in accessories" :key="a.id" class="brand" :class="{ 'is-open': category === a.id }">
+                  <button type="button" class="brand__btn" :aria-pressed="category === a.id" @click="pickAccessory(a.id)">
+                    <span class="brand__name">{{ a.label }}</span>
+                    <span v-if="count('all', a.id)" class="brand__count">{{ count('all', a.id) }}</span>
+                  </button>
                 </li>
               </ul>
             </nav>
@@ -184,7 +220,7 @@ function clearFilters() {
               <h2 class="results__title">{{ heading }}</h2>
               <p class="results__desc">{{ description }}</p>
             </div>
-            <p class="results__count" aria-live="polite">
+            <p v-if="!enquireOnly" class="results__count" aria-live="polite">
               <template v-if="pages > 1">{{ range.from }}–{{ range.to }} of </template>{{ filtered.length }}
               {{ filtered.length === 1 ? 'product' : 'products' }}<template v-if="query.trim()"> for “{{ query.trim() }}”</template>
             </p>
@@ -202,6 +238,15 @@ function clearFilters() {
               @update:page="goToPage"
             />
           </template>
+
+          <!-- Accessory section with no products listed yet -->
+          <div v-else-if="enquireOnly && activeAccessory" class="empty">
+            <h3>Ask us for options and prices</h3>
+            <p>Tell us what you need and how much of it, and we will reply with what is available and the price.</p>
+            <div class="empty__actions">
+              <WaButton :message="activeAccessory.message" label="Ask on WhatsApp" />
+            </div>
+          </div>
 
           <div v-else class="empty">
             <h3>Nothing matches “{{ query.trim() }}” here.</h3>
@@ -298,6 +343,11 @@ function clearFilters() {
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--on-night-muted);
+}
+.side__title--accessories {
+  margin-top: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--night-line);
 }
 .brands__list,
 .types {
@@ -544,6 +594,10 @@ function clearFilters() {
   }
   .side__title {
     display: none;
+  }
+  .side__title--accessories {
+    display: block;
+    padding: 0.7rem 0.4rem 0.5rem;
   }
   .brands__list {
     display: flex;

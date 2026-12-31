@@ -12,8 +12,11 @@
 import tiandyImages from './tiandy-images.json'
 import { hikvisionProducts } from './products-hikvision'
 import { dahuaProducts } from './products-dahua'
+import { accessoryProducts } from './products-accessories'
 
-export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder'
+export type AccessoryId = 'cat-6-wire' | 'rg-wire' | 'hard-drive' | 'power' | 'mounts'
+
+export type CategoryId = 'dome' | 'bullet' | 'ptz' | 'wifi' | 'solar' | 'recorder' | AccessoryId
 
 export type BrandName = 'Hikvision' | 'Dahua' | 'Tiandy'
 
@@ -45,12 +48,15 @@ export const brands: Brand[] = [
 export interface Category {
   id: CategoryId
   label: string
+  /** Shorter label for the tag on product cards, if the full one is long */
+  tag?: string
   description: string
 }
 
 export interface Product {
   slug: string
-  brand: BrandName
+  /** Leave out for unbranded items such as cable rolls */
+  brand?: BrandName
   model: string
   series: string
   name: string
@@ -79,6 +85,49 @@ export const categories: Category[] = [
   { id: 'wifi', label: 'Wi-Fi', description: 'Cameras that connect over Wi-Fi and record to a memory card. No recorder needed.' },
   { id: 'solar', label: 'Solar and 4G', description: 'Cameras for sites without mains power or wired internet.' },
   { id: 'recorder', label: 'Recorders', description: 'NVRs that store footage and power cameras over a single cable.' }
+]
+
+/** Accessory sections, listed under the brands on the products page. A section with no
+    products yet shows its description and a WhatsApp button instead of product cards. */
+export interface Accessory extends Category {
+  id: AccessoryId
+  /** WhatsApp message used while the section has no products */
+  message: string
+}
+
+export const accessories: Accessory[] = [
+  {
+    id: 'cat-6-wire',
+    label: 'Cat 6 Wire',
+    description: 'Network cable and ready-made RJ45 leads that carry video and PoE power between cameras, switches and recorders.',
+    message: "Hi Nazrova, I'm interested in Cat 6 wire. Could you share the options, price and availability?"
+  },
+  {
+    id: 'rg-wire',
+    label: 'RG Wire',
+    description: 'RG59 coaxial cable that carries video and power between analog cameras and the recorder.',
+    message: "Hi Nazrova, I'm interested in RG wire. Could you share the options, price and availability?"
+  },
+  {
+    id: 'hard-drive',
+    label: 'Hard Drive',
+    description: 'Storage for your recorder. The size you need depends on the number of cameras and how long you keep footage.',
+    message: "Hi Nazrova, I'm interested in a hard drive for my recorder. Could you share the options, price and availability?"
+  },
+  {
+    id: 'power',
+    label: 'Power Adapters & Supplies',
+    tag: 'Power',
+    description: 'Power for cameras and recorders, matched to the voltage and current each device needs.',
+    message: "Hi Nazrova, I'm interested in power adapters and supplies. Could you share the options, price and availability?"
+  },
+  {
+    id: 'mounts',
+    label: 'Camera Mounts & Stands',
+    tag: 'Mounts',
+    description: 'Poles, brackets and stands that hold a camera at the right height and angle, indoors or outdoors.',
+    message: "Hi Nazrova, I'm interested in camera mounts and stands. Could you share the options, price and availability?"
+  }
 ]
 
 const imageMap = tiandyImages as Record<string, string>
@@ -2263,20 +2312,24 @@ const tiandyProducts: Product[] = [
   }
 ]
 
-/** Every product, grouped by brand in the order of `brands` */
-export const products: Product[] = [...hikvisionProducts, ...dahuaProducts, ...tiandyProducts]
+/** Every product: cameras and recorders by brand in the order of `brands`, then accessories */
+export const products: Product[] = [...hikvisionProducts, ...dahuaProducts, ...tiandyProducts, ...accessoryProducts]
 
-/** Categories that currently have at least one product (empty ones are hidden on the site) */
+/** Camera and recorder types that currently have at least one product (empty ones are hidden on the site) */
 export const activeCategories = categories.filter((c) => products.some((p) => p.category === c.id))
+
+export function isAccessory(p: Product) {
+  return accessories.some((a) => a.id === p.category)
+}
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug)
 }
 
 export function getCategory(id: CategoryId) {
-  return categories.find((c) => c.id === id)
+  return [...categories, ...accessories].find((c) => c.id === id)
 }
 
-export function getBrand(name: BrandName) {
+export function getBrand(name?: BrandName) {
   return brands.find((b) => b.name === name)
 }
