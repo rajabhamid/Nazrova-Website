@@ -45,6 +45,33 @@ const hardDrive = (size: string, summary: string, description: string, extra: { 
 
 export const accessoryProducts: Product[] = [
   {
+    slug: 'cat-6-wire-roll',
+    model: 'Cat 6 UTP',
+    series: 'Cat 6 cable roll',
+    name: 'Cat 6 Wire Roll',
+    category: 'cat-6-wire',
+    imageRemote: img('cat-6-wire-roll'),
+    fallback: '/images/fallback/cable-roll.svg',
+    summary: 'A roll of white Cat 6 network wire for IP cameras, recorders and office networks.',
+    description: [
+      'A simple roll of white Cat 6 wire with four twisted pairs and a separator that keeps the pairs apart. Use it to connect IP cameras, recorders, switches and routers.',
+      'Tell us how many metres you need and where the wire will run, and we will confirm the length, price and availability on WhatsApp.'
+    ],
+    keySpecs: ['Cat 6 UTP', '4 twisted pairs', 'White jacket'],
+    specs: [
+      { label: 'Category', value: 'Cat 6 UTP' },
+      { label: 'Wires', value: '4 twisted pairs (8 wires)' },
+      { label: 'Separator', value: 'Yes, between the pairs' },
+      { label: 'Colour', value: 'White' },
+      { label: 'Length', value: 'Ask us on WhatsApp' }
+    ],
+    features: ['Four twisted pairs', 'Separator between the pairs', 'Clean white jacket'],
+    bestFor: ['IP cameras', 'Office networks', 'Homes'],
+    placement: 'Indoor',
+    // Photo supplied by Nazrova. If it came from another seller's listing, get their permission or use your own photo.
+    source: 'Photo provided by Nazrova, December 2026. Specifications are what the photo shows; confirm length and conductor.'
+  },
+  {
     slug: 'dahua-pfm920i-6un-c-cat6-cable',
     brand: 'Dahua',
     model: 'PFM920I-6UN-C',
